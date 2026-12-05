@@ -3,7 +3,7 @@
 ## Load When
 
 Load for auth, permissions, secrets, trust boundaries, sandboxing, payments,
-destructive operations, data loss, dependency risk, or security review.
+data integrity, isolation, destructive operations, data loss, dependency risk, or security review.
 
 ## Do Not Load When
 
@@ -21,3 +21,11 @@ security-reviewer no-impact check required by an approved chain.
   unsafe persistence, dependency risk, abuse paths, and rollback safety.
 - The security-reviewer stage never disappears from an approved chain; return
   `NO_SECURITY_IMPACT` with evidence when no trust boundary changed.
+- Use real data only within authorized access and handling limits. Exclude private fixtures from
+  public artifacts and production builds. Preserve identifiers and distinguish unknown values from zero.
+  Keep historical actors separate from current responsibility; never invent ownership or permissions.
+- Verify view, edit and action permissions independently at the server. For multi-organization systems
+  check isolation across accounts, data, reports, history and exports. UI role controls alone provide
+  no evidence of server enforcement.
+- Plan lossless preservation and reconciliation before an authorized migration. Interface preparation
+  confers no migration authority.

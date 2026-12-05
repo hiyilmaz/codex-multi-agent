@@ -3,11 +3,11 @@
 ## Load When
 
 Load for changelog, evidence, Deferred Findings, experiments, archiving, task
-closure after mutations, or explicitly requested record maintenance.
+closure after mutations, decision records, session handoffs or requested maintenance.
 
 ## Do Not Load When
 
-Do not load for ordinary answer-only or read-only tasks with no record event.
+Do not load for ordinary questions with no record event or handoff.
 
 ## Rules
 
@@ -47,3 +47,11 @@ Do not load for ordinary answer-only or read-only tasks with no record event.
   - Treat temporal headings inside fenced or quoted evidence as proof text, not as report structure.
   - Do not require these temporal headings for one-phase or non-TDD evidence reports.
 - Never auto-commit.
+- Before implementing an explicit decision, record its ID, scope, approval and any superseded decision
+  in the existing project record. Retain prior versions and date material revisions.
+- Distinguish a proposal, default or requirement from approval, implementation,
+  verification and user acceptance. Keep important decisions in project records outside chat.
+- For reviewed screens, record version, roles, states, open questions, evidence and acceptance.
+- On resuming work, read the relevant instructions, decisions, approved plan and evidence.
+  Check the current workspace before taking the next authorized step. Past test results
+  establish what was observed then; verify current execution before claiming it.

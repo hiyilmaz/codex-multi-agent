@@ -4,6 +4,10 @@
 
 ## Archive Index (Previous 30 Dates)
 
+- [2026-08-05](CHANGELOG_ARCHIVE.md#2026-08-05)
+- [2026-08-04](CHANGELOG_ARCHIVE.md#2026-08-04)
+- [2026-08-01](CHANGELOG_ARCHIVE.md#2026-08-01)
+- [2026-07-28](CHANGELOG_ARCHIVE.md#2026-07-28)
 - [2026-07-27](CHANGELOG_ARCHIVE.md#2026-07-27)
 - [2026-07-26](CHANGELOG_ARCHIVE.md#2026-07-26)
 - [2026-07-16](CHANGELOG_ARCHIVE.md#2026-07-16)
@@ -17,6 +21,20 @@
 ## 2026-12-05
 
 - DEC-20261205-Cline: Add the approved Cline profile for Zed and DeepSeek using additive global rules and shared project instructions. Native four-role orchestration remains unverified.
+
+## 2026-12-03
+
+- DEC-20261203-Graphify: Adopt the approved on-demand code index policy across the four CMA profiles and active Codex. Reuse current indexes, refresh only within authorized scope, and verify impact claims in source.
+
+- Require query-first architecture lookup, actual lockfile scan evidence and a verified cplt boundary for explicitly requested isolation.
+
+- Replace five-step status reports with material updates and check side work against the approved outcome before pursuing it.
+
+- Integrate scoped discovery, decision handoffs, conditional frontend acceptance, data integrity and retry verification across the four CMA profiles.
+
+## 2026-12-02
+
+- Add the SOB/sob problem explanation shortcut and task-scoped Find Skills discovery to the shared instructions and all four profiles.
 
 ## 2026-11-18
 
@@ -784,78 +802,3 @@
 - [FIX] EXP-20260806-001 through EXP-20260806-006 documented executable-mode,
   manifest-scope, SSH stdin-continuation, archive-regression, and scoped
   assertion findings with bounded resolutions.
-
-## 2026-08-05
-
-- [FEAT] EXP-20260805-001: Added fail-closed `EVIDENCE_MODE: enable | disable`
-  semantics with missing values defaulting to disabled and explicit user
-  requests remaining available.
-- [INFRA] EXP-20260805-001: Set all 17 active CMA projects to
-  `EVIDENCE_MODE: disable` and activated only the four approved mode clauses in
-  the backed-up global records module.
-- [TEST] EXP-20260805-001: Verified meaningful 3/3 RED, 60/60 full CMA tests,
-  the 17-project manifest, exact global delta, and independent code and
-  security reviews.
-
-## 2026-08-04
-
-- [FIX] EXP-20260804-003: Required one independently verifiable outcome and one
-  coherent verbatim proof excerpt per evidence claim while prohibiting
-  reporting-only semantic downgrades.
-- [TEST] EXP-20260804-003: Recorded meaningful source and portable RED failures,
-  then passed 17 focused tests, 55 full CMA tests, independent reviews, and EV
-  validation of six atomic claims.
-- [FIX] EXP-20260804-002: Added a conditional temporal TDD evidence contract
-  with one ordered structural RED-to-final pair, final-only success proof, and
-  a same-scope post-fix rerun requirement.
-- [TEST] EXP-20260804-002: Verified source and portable contracts, fenced and
-  quoted proof boundaries, 14 focused tests, and 52 full CMA tests.
-- [INFRA] EXP-20260804-002: Backed up and synchronized the validated temporal
-  records contract to the active global Codex runtime.
-- [FIX] Standardized `ask-approval` final messages on the exact six-line CMA
-  decision block so EV can defer only the current non-completion Stop.
-- [DOCS] Diagnosed the EV Stop-hook false trigger on structured CMA decision
-  waits and recorded the bounded remediation scope without changing runtime
-  behavior.
-- [FEAT] EXP-20260804-001: Added the prospective CMA `## Claims` evidence
-  contract required for EV compatibility.
-- [TEST] EXP-20260804-001: Added source, portable-install, and real EV/GLM
-  compatibility coverage while preserving fail-closed validation.
-- [INFRA] EXP-20260804-001: Backed up and synchronized the validated CMA records
-  module to the active local Codex runtime.
-
-## 2026-08-01
-
-- [FIX] EXP-20260801-003: Made global Codex Stop notifications root-only and
-  selected distinct spoken messages for completion, failure, and user waiting.
-- [TEST] EXP-20260801-003: Verified eight silent hook scenarios, subagent
-  suppression, malformed-input safety, executable mode, and config parity.
-- [FIX] EXP-20260801-002: Standardized all Codex subagents on medium reasoning
-  and replaced six high variants with four Sol/medium routing variants.
-- [TEST] EXP-20260801-002: Verified 47 tests, source-active parity, ZIP
-  integrity, no project-local high override, and fresh-session routing.
-- [INFRA] EXP-20260801-001: Activated compact Core CMA and eight trigger-loaded
-  modules in the managed and active local Codex runtime.
-- [FIX] EXP-20260801-001: Removed unsupported `display_name` metadata and added
-  six static Sol/high variants for reliable conditional escalation.
-- [TEST] EXP-20260801-001: Added RED/GREEN contracts and verified the full
-  suite, source-active parity, rollback checksums, and fresh-session routing.
-- [DOCS] Restricted the CMA optimization plans to this repository and the local
-  global Codex directory, and recorded completed, partial, and pending work.
-- [INFRA] Applied the approved CMA subagent model matrix to Codex source and
-  active global agents, keeping mandatory quality roles on Sol.
-- [INFRA] Added friendly identity aliases for Codex subagents while preserving
-  role-key runtime naming and orchestration chain compatibility.
-- [DOCS] Added the CMA Core and Lazy Modules plan with subagent model and
-  reasoning evaluation guidance.
-- [DOCS] Added the CMA subagent model pilot implementation plan with file-level
-  scope, dry-run checks, and rollback criteria.
-
-## 2026-07-28
-
-- [FEAT] EXP-20260728-001: Added a minimal truthful outcome-reporting contract
-  to Codex and Dolphin runtime policies.
-- [TEST] EXP-20260728-001: Added RED/GREEN source and portable-install checks
-  for verified status-to-success mappings.
-- [INFRA] EXP-20260728-001: Activated the validated Codex policy locally with a
-  checksum-verified rollback backup.

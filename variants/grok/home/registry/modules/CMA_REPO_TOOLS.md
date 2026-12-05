@@ -43,4 +43,13 @@ evidence. Do not load multiple discovery providers for the same question.
 - cplt is an orthogonal execution gate, not a discovery or scanner route; load
   `CMA_SECURITY.md` and preserve every independent execution approval.
 
+## Graphify index lifecycle
+
+- Use Graphify on demand for architecture and cross-file impact. Skip graph work at session start and for exact text, path or symbol lookups.
+- Inspect index metadata before querying. Compare the indexed path set and recorded content fingerprints with the scoped working tree, including uncommitted edits, additions, renames and deletions. A clean Git status or the presence of a graph alone cannot establish freshness.
+- Reuse a current index. When local index writes are authorized, run `graphify update .` once from the scoped project root before the next relevant query if the code index is missing or stale. Recheck freshness after the update. Preserve curated graph data and respect rebuild safeguards.
+- If a current index cannot be established or safely built, report the limitation and verify the answer from scoped source. For read-only tasks with a missing or stale index, go directly to source without attempting a write. For a current index in a read-only task, use source directly if the installed query writes cache metadata.
+- Query a current index with `graphify query "<question>" --budget 500`. Narrow a truncated query before increasing the budget. This budget applies to graph output only. Verify critical callers and tests in source.
+- Reconsider CodeGraph if a verified critical caller is missed on a large project or measured index maintenance materially slows the work.
+
 Routing only selects a candidate tool. It grants no authority to execute, install, configure, connect, scan, build a graph, access the network, handle credentials, mutate state, or synchronize active `~/.grok`.

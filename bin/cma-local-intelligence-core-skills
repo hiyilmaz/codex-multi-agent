@@ -68,9 +68,9 @@ UNAVAILABLE_NEEDS = {
     "graphify": "architecture", "serena": "symbol", "ast-grep": "structural",
 }
 ROUTING_HASHES = {
-    "codex": "f533ea2d6e8767e3b9844d9abbc89dca020dccdc829f1b956f1e1ebfbaa9935b",
-    "claude": "0c6ce866d5df363e18d30b364844dc6f7d5d4343ea194cb10eb3f49478b85292",
-    "opencode": "ac1d677afb768eb3c11869c5967fc43cad2da98f5abf197fe9049f32d245f2f6",
+    "codex": "11c72ac8878c86e0639a8f6552148e4ac20cee72058a5adff927e26f2c6e83b3",
+    "claude": "5bfa490ae2f1fc6ee1877b43ed4552e76816bbb226993c5f4fa5c795c0116174",
+    "opencode": "20333c6d85caf739f505e2fcb85271d68dea319f19fa6df2cd828627340631b0",
 }
 UNAVAILABLE_MARKERS = (
     "availability=unavailable", "status=unverified", "success=false",
