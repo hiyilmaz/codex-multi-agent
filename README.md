@@ -33,9 +33,16 @@ It is self-contained and does not depend on another agent runtime.
 
 ---
 
+## Cline in Zed
+
+Select `cline` for the Zed ACP agent. Existing Cline accounts and model
+preferences are reused. Install its CMA rules with
+`bin/codex-user-install --variant cline`. The project uses the shared
+`AGENTS.md`. See the [Cline profile](variants/cline/home/README.md).
+
 ## Grok Build Variant
 
-The catalog includes `codex`, `claude`, `opencode`, and `grok`; Codex remains
+The catalog includes `codex`, `claude`, `opencode`, `grok`, and `cline`; Codex remains
 its default. Install the Grok CMA projection using the existing native CLI:
 
 ```bash
