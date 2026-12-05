@@ -20,6 +20,7 @@ Behavior:
   - for the claude variant, writes CLAUDE.md and .claude/settings.json
   - for the opencode variant, writes .opencode/opencode.json
   - for the grok variant, writes .grok/config.toml
+  - for Cline, uses the shared project AGENTS.md
   - records template version, runtime variant, and managed-file hashes
   - does not create project-local reusable rules/skills/agents directories
 EOF

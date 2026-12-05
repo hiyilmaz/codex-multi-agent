@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Install the Cline CMA rule after preflighting all destinations."""
+
+import fcntl
+import os
+from pathlib import Path
+import runpy
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+# Reuse the existing descriptor-based, create-only publication and rollback.
+io = runpy.run_path(str(ROOT / "bin/grok-native-activate"), run_name="cma_publish")
+
+
+def activate(home):
+    runtime = io["normalize_path"](home)
+    if ".." in runtime.parts:
+        raise ValueError("parent traversal in runtime home")
+    io["validate_path"](runtime, directory=True)
+    # Two installers can discover the same missing home at the same instant.
+    # Create one component at a time and reopen concurrently created components
+    # through the descriptor-based directory walker.
+    missing = []
+    current = runtime
+    while not current.exists():
+        missing.append(current)
+        current = current.parent
+    for directory in reversed(missing):
+        parent, _ = io["open_directory"](directory.parent, create=False)
+        try:
+            try:
+                os.mkdir(directory.name, 0o700, dir_fd=parent)
+            except FileExistsError:
+                pass
+        finally:
+            os.close(parent)
+    directory_fd, _ = io["open_directory"](runtime, create=False)
+    try:
+        fcntl.flock(directory_fd, fcntl.LOCK_EX)
+        install_assets(runtime)
+    finally:
+        os.close(directory_fd)
+
+
+def install_assets(runtime):
+    source = ROOT / "variants/cline/home"
+    rule = Path("rules/cma-core.md")
+    files = {}
+    for name in ("TDD", "SECURITY", "RECORDS"):
+        relative = Path(f"registry/modules/CMA_{name}.md")
+        files[runtime / relative] = (ROOT / "variants/codex/home" / relative).read_bytes()
+    skill = Path("skills/tdd-workflow/SKILL.md")
+    if not (Path.home() / ".agents" / skill).is_file():
+        files[runtime / skill] = (ROOT / "variants/codex/home" / skill).read_bytes()
+    files[runtime / rule] = (source / rule).read_bytes().replace(
+        b"~/.cline/registry/modules/", str(runtime / "registry/modules").encode() + b"/"
+    )
+    for path, content in files.items():
+        io["validate_path"](path)
+        if path.exists() and io["read_regular"](path, "CMA asset")[1] != content:
+            raise ValueError(f"existing CMA destination differs: {path}")
+    created = []
+    try:
+        for path, content in files.items():
+            identity = io["publish_file"](path, content)
+            if identity:
+                created.append((path, content, identity))
+    except BaseException:
+        for retained in io["rollback"](created):
+            print(f"Retained changed file: {retained}", file=sys.stderr)
+        raise
+    print(f"Cline CMA profile: {runtime} ({len(created)} files added)")
+
+
+if __name__ == "__main__":
+    try:
+        activate(Path(sys.argv[1]))
+    except (OSError, ValueError) as error:
+        sys.exit(f"FAILED: {error}")

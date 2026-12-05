@@ -38,4 +38,5 @@ Codex-Multi-Agent-full-backup-*.zip
 # Build artifacts
 build/
 docs/
-tests/
+/tests/*
+!/tests/test_cline_variant.py

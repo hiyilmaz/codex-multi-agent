@@ -14,6 +14,10 @@
 - [2026-06-10](CHANGELOG_ARCHIVE.md#2026-06-10)
 - [2026-05-22](CHANGELOG_ARCHIVE.md#2026-05-22)
 
+## 2026-12-05
+
+- DEC-20261205-Cline: Add the approved Cline profile for Zed and DeepSeek using additive global rules and shared project instructions. Native four-role orchestration remains unverified.
+
 ## 2026-11-18
 
 - [FEAT] EXP-20261118-002 added separate CLI, MCP, and project context results

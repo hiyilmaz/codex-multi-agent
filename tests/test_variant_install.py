@@ -28,7 +28,9 @@ class VariantInstallTests(unittest.TestCase):
         return variants
 
     def assert_default_runtime_active(self, home: Path, variant: dict) -> None:
-        if variant["id"] == "opencode":
+        if variant["id"] == "cline":
+            self.assertTrue((home / "rules/cma-core.md").is_file())
+        elif variant["id"] == "opencode":
             self.assertTrue((home / "skills/opencode-docs/SKILL.md").is_file())
         elif variant["id"] == "claude":
             self.assertTrue((home / "registry/CMA_GLOBAL.md").is_file())
@@ -37,21 +39,22 @@ class VariantInstallTests(unittest.TestCase):
             self.assertTrue((home / variant["policy_file"]).is_file())
             self.assertTrue((home / variant["settings_file"]).is_file())
 
-    def test_catalog_registers_four_complete_unique_variants(self) -> None:
+    def test_catalog_registers_complete_unique_variants(self) -> None:
         variants = self.variants()
         self.assertEqual(
             [item["id"] for item in variants],
-            ["codex", "claude", "opencode", "grok"],
+            ["codex", "claude", "opencode", "grok", "cline"],
         )
         self.assertEqual(len({item["id"] for item in variants}), len(variants))
         required = {"name", "home", "default_home", "policy_file", "settings_file", "agent_format"}
         for variant in variants:
             with self.subTest(variant=variant["id"]):
-                self.assertTrue(required.issubset(variant))
+                self.assertTrue((required - {"settings_file"} if variant["id"] == "cline" else required).issubset(variant))
                 source = (REPO_ROOT / variant["home"]).resolve()
                 self.assertTrue(source.is_relative_to(REPO_ROOT.resolve()))
                 self.assertTrue((source / variant["policy_file"]).is_file())
-                self.assertTrue((source / variant["settings_file"]).is_file())
+                if variant["id"] != "cline":
+                    self.assertTrue((source / variant["settings_file"]).is_file())
 
     def test_list_variants_is_catalog_driven(self) -> None:
         result = subprocess.run(
@@ -227,7 +230,8 @@ class VariantInstallTests(unittest.TestCase):
                 with self.subTest(variant=variant["id"]):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertTrue((runtime / variant["policy_file"]).is_file())
-                    self.assertTrue((runtime / variant["settings_file"]).is_file())
+                    if variant["id"] != "cline":
+                        self.assertTrue((runtime / variant["settings_file"]).is_file())
                     other_policy = "CLAUDE.md" if variant["policy_file"] == "AGENTS.md" else "AGENTS.md"
                     self.assertFalse((runtime / other_policy).exists())
 

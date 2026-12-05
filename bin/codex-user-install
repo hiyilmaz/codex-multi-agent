@@ -170,8 +170,6 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-require_node22_and_npx
-
 if [[ ! -f "$VARIANTS_CONFIG" ]]; then
   echo "FAILED: missing variants config: $VARIANTS_CONFIG" >&2
   exit 1
@@ -193,6 +191,17 @@ if [[ -z "$VARIANT_RECORD" ]]; then
 fi
 
 IFS='|' read -r _VARIANT_ID VARIANT_NAME SOURCE_RELATIVE DEFAULT_RUNTIME_HOME VARIANT_LAUNCHER_RELATIVE VARIANT_LAUNCHER_NAME POLICY_FILE SETTINGS_FILE AGENT_FORMAT <<< "$VARIANT_RECORD"
+
+# Cline owns its provider settings. Only additive CMA instructions are installed.
+if [[ "$VARIANT_ID" == "cline" ]]; then
+  if [[ "$FORCE" == "true" ]]; then
+    echo "FAILED: Cline activation does not accept --force." >&2
+    exit 1
+  fi
+  exec "$REPO_ROOT/bin/cline-native-activate" "$(expand_home_path "${RUNTIME_HOME:-$DEFAULT_RUNTIME_HOME}")"
+fi
+
+require_node22_and_npx
 
 for required_value in "$VARIANT_NAME" "$SOURCE_RELATIVE" "$DEFAULT_RUNTIME_HOME" "$POLICY_FILE" "$SETTINGS_FILE" "$AGENT_FORMAT"; do
   if [[ -z "$required_value" ]]; then
