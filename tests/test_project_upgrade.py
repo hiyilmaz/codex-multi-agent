@@ -167,7 +167,7 @@ class ProjectUpgradeTests(unittest.TestCase):
         project.mkdir()
 
         result = self.run_command(
-            PROJECT_INIT, project, input_text="n\ny\nn\ny\ny\n"
+            PROJECT_INIT, project, input_text="n\n" + "".join("y\n" if v in {"codex", "opencode"} else "n\n" for v in self.catalog_variants()) + "y\n"
         )
 
         state = json.loads((project / ".codex/template-state.json").read_text())

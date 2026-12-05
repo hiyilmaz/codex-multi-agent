@@ -22,3 +22,10 @@ changes.
 - Run focused tests first and the relevant regression suite before closure.
 - Passing tests alone do not prove completion; review the diff and observable
   behavior independently.
+- Where operations can overlap or repeat, test concurrent requests and retries for duplicate effects.
+  Check failed submissions preserve submitted inputs for correction.
+- Run applicable type checks, builds and boundary checks and inspect their outputs. For integration
+  claims, mock responses cannot establish actual delivery, revocation or persistence.
+  Report which environment and behavior the evidence covers.
+- After a failed attempt, use its diagnostics to change the approach or identify a changed
+  precondition before retrying.

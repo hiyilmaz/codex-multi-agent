@@ -11,6 +11,7 @@ POLICIES = (
     "GLOBAL_AGENTS_TEMPLATE.md",
     "variants/codex/home/AGENTS.md",
     "variants/claude/home/CLAUDE.md",
+    "variants/grok/home/AGENTS.md",
     "variants/opencode/home/AGENTS.md",
 )
 
@@ -75,7 +76,7 @@ class TaskTransitionGateTests(unittest.TestCase):
             self.assertIn(marker, normalized)
 
     def test_all_canonical_policies_define_the_complete_gate(self) -> None:
-        self.assertEqual(len(POLICIES), 4)
+        self.assertEqual(len(POLICIES), 5)
         self.assertIn("variants/opencode/home/AGENTS.md", POLICIES)
         sections = []
         for relative in POLICIES:
@@ -96,6 +97,20 @@ class TaskTransitionGateTests(unittest.TestCase):
                 )
                 sections.append(" ".join(self.main_plan_section(text).split()))
         self.assertEqual(len(set(sections)), 1)
+
+    def test_routine_work_and_scope_boundaries(self) -> None:
+        for relative in POLICIES:
+            text = " ".join((REPO_ROOT / relative).read_text().split())
+            with self.subTest(path=relative):
+                self.assertNotIn("five observable steps", text.lower())
+                for phrase in (
+                    "material progress, a significant delay, or a decision the user must make",
+                    "Continue authorized routine decisions, tests and fixes without waiting",
+                    "necessary to complete or verify the requested outcome",
+                    "defer it and mention material findings briefly at closure",
+                    "approval before changing the plan",
+                ):
+                    self.assertIn(phrase, text)
 
     def test_partial_or_every_step_gate_is_rejected(self) -> None:
         partial = (

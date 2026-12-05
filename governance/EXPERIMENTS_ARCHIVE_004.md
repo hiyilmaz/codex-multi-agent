@@ -2,745 +2,798 @@
 
 [Back to active experiments](EXPERIMENTS.md)
 
-## EXP-20260809-007 - CMA-ARK Activation Identity Hardening
+## EXP-20260810-005 - Graphify Activation Boundary
+
+Date: 2026-08-10
+Status: REJECTED
+
+Problem:
+Graphify's broad frontmatter description still activates for simple repository
+content work, while EXP-20260810-004 could not be accepted because it coupled
+the activation boundary to an over-broad `rg`-only command-purity criterion.
+
+Evidence:
+EXP-20260810-003 observed a full Graphify skill load before an exact lookup.
+EXP-20260810-004 showed that a narrower description prevents Graphify false
+positives, but also showed that mandatory policy bootstrap and bounded known-file
+reading can legitimately use `sed` without making Graphify the selected tool.
+
+Hypothesis:
+A Graphify description limited to architecture, cross-file, data-flow,
+call-path, coupling, relationship, and explicit `/graphify` requests will remove
+simple-task false positives while preserving real help and architecture flows.
+
+Solution Attempt:
+Change only the active Graphify frontmatter description. Keep its body, global
+policy, repository-tools module, config schema, and portable CMA assets
+unchanged.
+
+Test:
+Capture same-scope static and live exact-lookup RED evidence, then validate six
+fresh sequential sessions: exact text, filename, one known file, generic project
+content, literal `/graphify --help`, and a two-file code-only architecture
+fixture. Validate raw JSONL lifecycle, commands, outputs, graph edges, source
+behavior, permissions, config/trust parity, and cleanup.
+
+Success Criteria:
+- Exact text and filename probes use successful `rg` and show no Graphify load,
+  invocation, announcement, or artifact.
+- Known-file and generic-content probes use only bounded `rg`/`sed` readers and
+  show no Graphify activity.
+- Literal help returns the current Usage block byte-for-byte with zero task
+  commands.
+- The architecture probe uses exactly two Python files, performs no semantic
+  extraction or subagent work, and produces a source-verified EXTRACTED `calls`
+  edge from `consumer.render_label` to `provider.canonical_label`.
+- At most one transport-only retry is allowed only after a zero-activity
+  incomplete lifecycle; retries after task activity are forbidden.
+- Global policy, repository-tools module, config, trust entries, Graphify body,
+  source fixtures, and unrelated dirty work remain byte-identical; tests,
+  independent reviews, permissions, and exact task-owned cleanup pass.
+
+Result:
+The static pre-change assertion and fresh exact-text probe both produced
+meaningful RED evidence. After publishing the candidate description, the first
+fresh exact-text probe returned the correct normalized match and did not load
+Graphify, but its trace first read `CMA_REPO_TOOLS.md` with `sed` before running
+`rg`. This violated the immutable exact-lookup requirement that every task
+command be `rg`. Because the attempt contained completed task commands and a
+final answer, the transport-only retry rule prohibited a retry. The active
+Graphify skill was restored byte-for-byte from its verified preimage.
+
+Decision:
+REJECT
+
+Notes:
+Approval includes exact incidental trust-entry cleanup, session/log permission
+hardening, and deletion of only the validated task-owned temporary root. It does
+not include dependency installation, policy/router/config-schema edits, graph
+building in the CMA repository root, commit, push, or deployment.
+The failure is outside the permitted Graphify-description-only scope: the
+repository-tool policy bootstrap itself caused the extra reader. The remaining
+five GREEN probes were not run after this fail-closed rejection.
+Independent code review also found that the disposable validator's unexecuted
+architecture branch could accept a fabricated graph without positive Graphify
+provenance, and that its known-file/generic path checks did not reject every
+absolute out-of-corpus read. These gaps reinforce rejection; no result from
+those branches was used as acceptance evidence.
+The focused lazy-runtime suite passed 26 tests and the full suite passed 157
+tests after rollback. Security review confirmed active skill/config parity and
+safe containment; four task-created subagent session logs were hardened from
+`0644` to `0600`, then the verified task-owned temporary root was deleted and
+its absence confirmed. The terminal record archive check returned
+`ACTION_REQUIRED`; no archive mutation was applied because it would exceed this
+experiment's approved scope.
+
+## EXP-20260810-004 - Narrow Graphify Skill Activation
+
+Date: 2026-08-10
+Status: REJECTED
+
+Problem:
+Graphify's broad skill description activates for exact repository text and path
+lookups that the repository-tool router assigns to `rg`, adding unnecessary
+skill loading and commands.
+
+Evidence:
+EXP-20260810-003 rejected the routing pilot after a fresh exact-text task loaded
+the complete Graphify skill through four shell commands before running `rg`.
+
+Hypothesis:
+Replacing only the active Graphify frontmatter description with explicit
+architecture and relationship triggers plus explicit `rg` exclusions will keep
+exact lookups on `rg` while preserving literal `/graphify` and architecture
+activation.
+
+Solution Attempt:
+Change only the active Graphify skill description. Keep the skill body, active
+repository-tool router, global policy, configuration, and portable CMA assets
+unchanged.
+
+Test:
+Capture a pre-change static and fresh-session RED, then run static metadata
+checks and bounded sequential fresh-session probes for exact lookup, filename
+lookup, single-file reading, generic project content, `/graphify --help`, and a
+cross-file dependency question. Validate the JSONL traces rather than trusting
+final prose.
+
+Success Criteria:
+- Four simple repository-content probes use only `rg` and never load or invoke
+  Graphify.
+- `/graphify --help` returns the unchanged Usage section without task commands.
+- A cross-file dependency prompt produces real Graphify activation evidence.
+- The Graphify body, router, global policy, configuration, and unrelated dirty
+  work remain byte-identical.
+- Focused CMA lazy-router regression tests and diff checks pass.
+
+Result:
+The metadata assertion changed from RED to GREEN without altering the Graphify
+skill body. Fresh exact-text, filename, and generic project-content runs no
+longer activated Graphify; literal help and cross-file dependency runs still
+activated it. However, the defined success criteria were not met: the exact
+run loaded the repository-tools module with `sed` before `rg`, the generic
+README run used `sed`, and the single-known-file run stalled after lifecycle
+start and was terminated without retry. The architecture probe also added one
+temporary trust entry for its disposable corpus; that exact entry was removed
+and the active config hash returned to its pre-test value. The active Graphify
+description and changelog entry were rolled back after code review.
+
+Decision:
+REJECT
+
+Notes:
+No installation, graph build in this repository, MCP connection, config change,
+commit, push, or deployment is authorized by this experiment.
+The global policy, repository-tools module, config, and Graphify skill returned
+to their pre-attempt hashes. Code review identified unmet acceptance criteria as
+a HIGH blocker. A narrower acceptance contract or a broader router-policy change
+would be a separate approved task.
+
+## EXP-20260810-003 - Repository Router Usage Measurement
+
+Date: 2026-08-10
+Status: REJECTED
+
+Problem:
+The active policy-only router has not been observed in a fresh Codex task, so
+its routing behavior, latency, and token use remain unverified.
+
+Evidence:
+EXP-20260810-002 verified activation but explicitly deferred tool use and cost
+evaluation. A strict router-disabled baseline would require prohibited policy
+or authentication changes.
+
+Hypothesis:
+One exact-text lookup will select only `rg`, while one simple control will use
+no tools; two ephemeral JSONL runs can measure their elapsed time and tokens
+without changing repository or active runtime state.
+
+Solution Attempt:
+Run exactly two sequential `codex exec --ephemeral --json` tasks in a read-only
+sandbox: one fixed exact-text lookup and one fixed no-tool control.
+
+Test:
+Validate synthetic failure fixtures before live execution, then require exact
+JSONL lifecycle and usage events, an allowlisted successful `rg` command for
+the routed task, zero tools for the control, distinct thread IDs, and pre/post
+state parity.
+
+Success Criteria:
+- Both original runs exit zero with exactly one valid usage event.
+- The routed run uses only the narrowest approved local command and returns the
+  exact expected path.
+- The control returns the exact sentinel with zero tool events.
+- Repository, active policy/config, and session inventories remain unchanged.
+- Results report observed time and tokens without claiming causal speedup or
+  actual account billing.
+
+Result:
+The synthetic validator produced meaningful RED before implementation and then
+passed 7/7 fixtures. The first and only live routed run exited at the Codex
+transport level with one valid usage event, but the pilot failed closed before
+the control run. Instead of selecting only `rg`, the fresh session announced
+Graphify, read all 699 lines of the Graphify skill using four shell commands,
+then ran an `rg` pipeline and emitted two agent messages. Observed usage was
+163,172 input tokens, including 132,864 cached input tokens, plus 839 output
+tokens and 294 reasoning output tokens. The exact path result was correct, but
+the route violated the narrowest-tool and minimal-command criteria. The control
+run was not executed and no retry occurred. Active policy/module parity and
+repository status were checked afterward; the only repository change is this
+experiment record. Exact monotonic latency and full pre/post inventory parity
+are unverified because validation stopped before the runner persisted them.
+
+Decision:
+REJECT
+
+Notes:
+No retry, installation, MCP connection, scan, graph build, policy change,
+commit, or push occurred. The ephemeral thread identifier is absent from the
+persisted session tree. The failure indicates a routing conflict: the broad
+Graphify skill trigger overrides the compact exact-text route and adds material
+context cost. Independent code and security reviews returned PASS. The exact
+task-owned private harness and raw JSONL directory was removed after review.
+Any correction is a separate task and approval gate.
+
+## EXP-20260810-002 - Active Repository Tool Router Pilot
+
+Date: 2026-08-10
+Status: ACCEPTED
+
+Problem:
+The approved repository-tool router exists only in the managed Codex source.
+The active local `~/.codex` runtime cannot be evaluated until its policy and
+module are synchronized, but activation must preserve the current runtime and
+provide a verified rollback point.
+
+Evidence:
+The active policy differs from the approved template by exactly the missing
+router row, and the active `CMA_REPO_TOOLS.md` module is absent. The active
+runtime contains 7.8 GB of recoverable files plus one live IPC socket. A live
+copy cannot be an atomic point-in-time snapshot, and macOS `ditto` intentionally
+excludes sockets and pipes.
+
+Hypothesis:
+A private, verified backup of all recoverable active runtime state followed by
+preimage-bound atomic publication of only the module and router row will enable
+a reversible usage pilot without widening runtime authority.
+
+Solution Attempt:
+Create a unique external `0700` backup with source-before, payload, and
+source-after manifests, explicitly classify volatile and excluded special
+entries, validate stable parity, and write the completion marker last. Direct
+`ditto` was rejected after a socket error/FIFO hang; `rsync` and `bsdtar`
+attempts were then rejected for macOS metadata drift. The final method builds a
+simplified BOM containing only recoverable paths and applies BOM-filtered
+`ditto`, preventing special-file access while preserving required metadata.
+Then publish the module and policy atomically, with the policy as the activation
+point and fixture-proven rollback on partial failure.
+
+Test:
+Capture active RED drift, run disposable backup/corruption/unique-name and
+partial-sync rollback fixtures, validate the real backup and active source
+parity, run focused and full CMA tests, and complete independent code and
+security reviews.
+
+Success Criteria:
+- The experiment record predates the first backup attempt.
+- A private external backup contains every recoverable stable entry with
+  verified content and metadata parity.
+- Live sockets, pipes, and changing files are truthfully classified rather than
+  reported as stable backup parity.
+- Active policy and module match their approved repository sources exactly.
+- No unrelated active surface, tool installation, tool execution, fresh-session
+  claim, commit, or push occurs.
+- Rollback fixtures, focused/full tests, and independent reviews pass.
+
+Result:
+The approved planner and TDD stages completed. Active RED was captured. The
+first disposable backup fixture rejected direct `ditto`; subsequent real
+`rsync` and `bsdtar` staging attempts were rejected for xattr/creation-metadata
+drift and preserved without completion markers. A BOM-filtered `ditto` fixture
+preserved content, symlink target, mode, xattr, and ACL while excluding
+socket/FIFO objects; corruption and destination collision were also rejected.
+The atomic sync fixture passed wrong-preimage, symlink, both partial-publication
+rollback, target-drift rejection, and positive postimage checks. The private
+recoverable backup completed with an explicit special-file and system-metadata
+boundary. Active policy and module hashes now match their approved repository
+sources. The hardened fixture passed both partial-publication rollback cases and
+target-drift rejection. Focused 26-test and full 157-test suites passed, and
+independent code and security reviews returned PASS. No repository tool or
+fresh Codex session was executed; runtime usefulness and cost remain a separate
+usage evaluation.
+
+Decision:
+ACCEPT
+
+Notes:
+The user approved a live recoverable backup and accepted explicit exclusion of
+ephemeral socket/FIFO objects. A complete runtime restore remains separately
+gated and requires quiescence.
+
+## EXP-20260810-001 - Selective CMA-ARK Rollback
+
+Date: 2026-08-10
+Status: ROLLED_BACK
+
+Problem:
+The CMA-ARK work expanded a simple lazy-tool integration into a large inactive
+adapter, hook, lifecycle, and host-evidence stack. The implementation adds
+substantial maintenance and review cost while no CMA-ARK hook, skill, or managed
+runtime path is active.
+
+Evidence:
+The ARK and CMA-ARK implementation surfaces are entirely untracked at the
+current Git HEAD, while tracked changelog and experiment ledgers contain mixed
+ARK and unrelated CMA changes. The approved assessment found roughly 7,500
+lines in the CMA-ARK integration layer versus roughly 1,400 lines in ARK, with
+115 adapter tests but no active integration surface.
+
+Hypothesis:
+A selective, recoverable rollback can return ARK to one planning-only proposal
+without losing audit history or changing unrelated dirty CMA work. Moving the
+implementation to a private checksum-bound external backup and applying exact
+preimage transforms to mixed tracked files should be safer than a repository
+reset or broad patch reversal.
+
+Solution Attempt:
+Create an external private rollback manifest and RED-first acceptance checker,
+move only approved ARK/CMA-ARK implementation artifacts into its payload, remove
+only the four ARK ignore rules, transition the thirteen historical ARK
+experiment statuses to `ROLLED_BACK`, add one truthful changelog entry, and
+retain exactly one non-executable planning proposal.
+
+Test:
+Require meaningful RED before mutation, exact source-to-backup hash and metadata
+parity, planning-only repository surface, deterministic tracked-file postimages,
+anti-hardcoded-success mutation probes, full remaining root regressions,
+read-only record checks, diff integrity, and independent code and security
+reviews.
+
+Success Criteria:
+- Every approved implementation artifact is absent from the repository and
+  recoverable from a private verified external backup.
+- Exactly one CMA-ARK planning proposal remains and grants no implementation,
+  runtime, activation, tool-execution, commit, or push authority.
+- All thirteen historical ARK experiment records occur once and have current
+  status `ROLLED_BACK` without rewriting their historical evidence or decisions.
+- All unrelated tracked and non-ignored untracked CMA state remains
+  byte-identical; generated ignored files are outside this rollback claim.
+- RED, GREEN, mutation probes, remaining regressions, record validation, and
+  independent reviews pass.
+
+Result:
+The approved ARK and CMA-ARK implementation surfaces were moved to a private
+checksum-bound recovery backup, leaving one non-executable planning proposal.
+Meaningful RED, final acceptance, all nine mutation probes, 152 remaining root
+regressions under Python 3.10, record checks, diff integrity, and independent
+code and security reviews passed. An initial Python 3.9 run failed on existing
+Python 3.10 union-type syntax and was not counted as success.
+
+Decision:
+ROLLBACK
+
+Notes:
+The user explicitly approved the selective rollback and mandatory orchestration
+chain. Commit, push, backup deletion, global runtime changes, and any future ARK
+implementation or activation remain outside scope.
+
+## EXP-20260809-012 - Disposable CMA-ARK Host Evidence Wrapper
 
 Date: 2026-08-09
 Status: ROLLED_BACK
 
 Problem:
-The inactive CMA-ARK candidate can invoke a passive adapter launcher that
-selects a user-owned Homebrew Python interpreter and resolves shell/runtime
-commands through writable PATH segments. A forged or replaced child boundary
-could therefore return a self-consistent plan before future repo activation.
-The activation design also lacks an executable disposable install/rollback
-pilot.
+EXP-20260809-011 accepted a deterministic same-run evidence contract, but no
+test-only wrapper or disposable host harness implements it. The accepted design
+therefore cannot yet prove that real hook/candidate evidence and a paired Codex
+JSONL lane are bound, non-compensating, private, and truthfully cleaned up.
 
 Evidence:
-The final security review for EXP-20260809-006 accepted the inactive candidate
-but retained adapter entrypoint/symlink identity, child interpreter, and
-writable-PATH resolution as blocking gates for any `.agents/skills/cma-ark/`
-activation. Live inspection confirmed the adapter prefers the user-owned
-`/opt/homebrew/bin/python3` symlink from a group-writable directory.
+The inactive hook candidate can already produce a real plan-only artifact, and
+its focused tests prove zero routed-tool execution. The repository has no host
+evidence wrapper or harness, canonical `UserPromptSubmit` activation remains
+absent, and the accepted schema has not yet been exercised by a same-child
+disposable boundary.
 
 Hypothesis:
-Fixing both launchers to root-owned `/usr/bin/python3`, making the runtime
-Python 3.9 compatible, independently binding and revalidating every child
-identity, and proving manifest-owned install/rollback only in a disposable
-repository will close the activation blockers without activating the skill or
-adding dependencies.
+A fixed isolated wrapper plus a three-pair disposable host harness can implement
+the accepted contract without widening runtime authority. Executing the real
+candidate/coordinator path inside each fake-host child and independently
+validating exact artifacts, JSONL, identity, hashes, cleanup, and final status
+will reject missing, altered, dirty, or hardcoded evidence.
 
 Solution Attempt:
-Use isolated literal launchers, a system-first fixed PATH, complete
-launcher/source/interpreter/tool identity verification before and immediately
-before spawn, and a repo-owned pilot that refuses the canonical CMA root and
-publishes or removes only an exact three-file candidate manifest in a
-disposable repository.
+Add separate bounded wrapper, contract-validation, and harness modules plus a
+disposable fake Codex host fixture and RED-first tests. Keep the canonical hook,
+candidate, coordinator, adapter, ARK, trust configuration, dependencies, and
+routed-tool authority unchanged. If truthful missing-artifact failure cannot be
+represented by the accepted schema, stop before implementation and request a
+narrow contract correction instead of fabricating evidence.
 
 Test:
-Capture RED failures for launcher selection, Python 3.9 compatibility,
-identity drift and symlink substitution, missing disposable pilot, atomic
-publication, idempotency, and drift-safe rollback. Then require real
-black-box planning with zero tool execution, at least 80 percent branch
-coverage, relevant adapter/ARK/CMA regressions, and independent code and
-security review.
+Capture meaningful RED from absent wrapper/harness behavior. Then run focused
+positive, negative, boundary, cleanup, same-child binding, hardcoded-success,
+three-run stability, and branch-coverage checks followed by relevant hook,
+adapter, ARK, root-governance, code-review, and security-review regressions.
 
 Success Criteria:
-- Root-owned fixed interpreters and system-first command resolution replace
-  ambient Homebrew/local launcher selection.
-- Every adapter, ARK, interpreter, target, and selected-tool identity mismatch
-  fails before adapter execution or before success reporting.
-- Disposable install publishes exactly the candidate manifest and rollback
-  removes only unchanged installer-owned files.
-- The canonical CMA repository never gains `.agents/skills/cma-ark`.
-- No global runtime, dependency, execution capability, commit, or push change
+- Every disposable pair invokes the real wrapper and real inactive candidate
+  exactly once while executing no routed tool.
+- Candidate and Codex lanes are independently required and bound to the same
+  run, session/thread identity, fixed query, prompt, reviewed files, and hashes.
+- Three fresh pairs pass without retry or replacement and share one normalized
+  candidate hash.
+- Private artifacts are exact, bounded, mode-safe, hashed before deletion, and
+  absent after successful cleanup; cleanup failure cannot report success.
+- Missing hook execution, dirty JSONL, identity/hash drift, timeout, stderr,
+  nonzero exit, malformed input, or hardcoded success fails closed.
+- Focused branch coverage is at least 80%, relevant regressions pass, and
+  independent code and security reviews have no blocking findings.
+- No canonical activation, trust action, real Codex session, global change,
+  dependency, routed-tool execution, commit, or push occurs.
+
+Result:
+Planner and TDD review independently confirmed a blocking contract gap before
+implementation began. When the hook does not run, the accepted
+contract correctly leaves both pass-only candidate artifacts absent. A valid
+assessment cannot then provide their required raw hashes or normalized candidate
+hash, while `final_result` still requires `assessment_sha256`. Hashing a sentinel
+or fabricating passing-shaped failure artifacts would violate the contract.
+The minimum truthful correction retains the field but permits
+`assessment_sha256=null` only in a failed or unverified final result when no
+valid assessment could be constructed; a passing final still requires a
+lowercase 64-character assessment hash. The user approved that correction; its
+meaningful RED failed 1/9 on the old schema and the corrected design passed 9/9.
+
+The wrapper/harness RED then failed because the three implementation modules
+were absent. The first implementation slice passes 5/5 contract tests and 2/2
+real wrapper-to-candidate tests. The disposable harness passes 5/6 tests, but
+three clean real candidate runs produce different normalized hashes even though
+their query hashes are identical. Source inspection confirms that
+`plan_sha256` covers the coordinator-generated UUID request ID, so it is
+intentionally different on every invocation. The accepted empty volatile-field
+allowlist is therefore incompatible with the real candidate. Excluding
+`plan_sha256` only from cross-run normalization, while retaining and validating
+every raw per-run plan hash, is the narrowest feasible correction; changing the
+real coordinator request identity would exceed this test-only scope. The user
+approved that correction. The resulting focused suite reached 19/19 with 84%,
+81%, and 84% branch coverage for wrapper, contract, and harness sources.
+
+The approved containment correction gives the candidate one wrapper-owned
+process group and makes the candidate, coordinator, adapter, and plan-only ARK
+boundary inherit it. Timeout and semantic-failure paths now terminate the full
+group and reap direct children. A checked-in reviewed manifest binds the exact
+hook-definition bytes plus wrapper, candidate, coordinator, contract, and
+schema hashes before contract import; ownership, permission, path, type, and
+bytes-only drift checks fail closed.
+
+Final verification passed 27/27 focused host-evidence tests with 84% combined
+branch coverage (wrapper 89%, contract 81%, harness 84%), 115/115 adapter tests,
+and the previously completed 55/55 relevant root contracts. Independent code
+and security re-reviews returned PASS with no blocking findings. Canonical hook
+activation, trust, real Codex sessions, global changes, dependencies, routed
+tool execution, commit, and push did not occur.
+
+Decision:
+ACCEPTED
+
+Notes:
+This experiment owns only the test-only wrapper/harness implementation and its
+focused tests and records. Real activation and three fresh Codex sessions remain
+separate approval gates.
+
+## EXP-20260809-011 - Deterministic CMA-ARK Host Evidence Contract
+
+Date: 2026-08-09
+Status: ROLLED_BACK
+
+Problem:
+EXP-20260809-010 correctly rolled back canonical hook activation after the
+first fresh Codex session omitted bound plan fields from its final response and
+JSONL trace. Later diagnosis established that the acceptance gate conflated
+hook `additionalContext`, which is model context, with deterministic final or
+JSONL evidence.
+
+Evidence:
+The inactive hook candidate directly returns the exact target, query and plan
+digests, `success=true`, and `execution_performed=false` in the documented
+`UserPromptSubmit` envelope. Official OpenAI documentation defines that output
+as extra developer context, defines `codex exec --json` as an emitted event
+stream, and recommends `--output-schema` for stable final-response fields; it
+does not define the model response as canonical hook evidence.
+
+Hypothesis:
+A same-run two-lane acceptance contract will provide deterministic evidence
+without widening runtime authority: a test-only external wrapper will be the
+actual hook command, validate the candidate/coordinator plan artifact, and bind
+it to its paired ephemeral read-only Codex JSONL behavior. Neither lane may
+rescue a failure in the other, and model output will remain non-authoritative.
+
+Solution Attempt:
+Define same-host identity binding, a machine-readable schema bundle for the
+external evidence artifacts and final result, three-run stability, private
+temporary lifecycle, independent gating, failure rules, and future TDD contract
+in the CMA-ARK design. Keep production hook/coordinator code, canonical
+activation, trust, App Server, dependencies, and routed-tool behavior unchanged.
+
+Test:
+Capture meaningful RED failures from new documentation-contract tests before
+updating the design. Then run the focused design test, relevant adapter and root
+regressions, `git diff --check`, independent code review, and security review.
+
+Success Criteria:
+- Canonical candidate evidence and Codex behavioral events are separate,
+  independently required lanes bound to the same host run and reviewed hook.
+- Four private temporary artifacts have exact schemas, hashes, normalization,
+  cleanup, and fail-closed assessment rules.
+- Three candidate runs and three Codex runs are required; no later run can
+  replace a failed required run.
+- Final model text and `--output-schema` output are presentation only and never
+  authenticate plan identity, digest binding, or zero execution.
+- App Server remains deferred and production hook/coordinator code, activation,
+  trust, dependencies, and routed-tool authority remain unchanged.
+- New tests fail against the pre-change design, then focused and relevant
+  regressions pass with no blocking code or security review findings.
+
+Result:
+The documentation contract produced the required meaningful RED: the existing
+two tests passed while all four initial evidence-contract tests failed on
+absent design requirements. The first bounded design then passed 6/6 focused
+tests after a whitespace-only harness correction for Markdown wrapping. Code
+review exposed missing same-host identity binding, narrative-only artifact
+schemas, and phrase-only test weakness. The remediated contract added a parsed
+machine-readable schema test; code re-review passed. Security review then found
+that contradictory success/lane/cleanup states remained schema-valid and that
+embedding a fresh run ID in the candidate query made the three-run stability
+rule unsatisfiable. The remediated contract uses conditional result variants, a
+single post-comparison session/thread identity, and a fixed candidate query with
+the run ID outside it. The current focused suite passes 8/8, alongside 6/6
+plan-only hook candidate tests and 3/3 passive CMA-ARK contract tests. Direct
+Draft 2020-12 validation accepts the coherent assessment and rejects both a
+failed-lane passing assessment and failed-cleanup passing final result.
+`git diff --check` also passes. Independent code and security re-reviews passed
+with both security blockers closed. No wrapper, fresh Codex session, hook
+activation, trust change, routed tool, dependency, commit, or push occurred.
+Final governance regressions passed 11/11 orchestration, 7/7 hypothesis, and
+19/19 record-archive tests. The terminal-record check reported every managed
+record below its archive threshold, so no archive apply was required.
+
+Decision:
+ACCEPT
+
+Notes:
+This experiment is documentation and test-contract scope only. Wrapper
+implementation and real three-session validation require a distinct approval.
+
+## EXP-20260809-010 - Canonical CMA-ARK Hook Activation
+
+Date: 2026-08-09
+Status: ROLLED_BACK
+
+Problem:
+EXP-20260809-009 proved a deterministic plan-only `UserPromptSubmit` transport
+and a descriptor-anchored disposable lifecycle, but the canonical CMA repository
+still has no active prompt hook. The existing pilot intentionally rejects the
+canonical root, so the approved activation cannot be installed or rolled back
+through the reviewed lifecycle.
+
+Evidence:
+The canonical `.codex/hooks.json` contains only empty `SessionStart` and `Stop`
+events, `.codex/cma-ark-user-prompt.py` is absent, and the pilot accepts only
+`install|rollback --target` against a marked disposable repository. Codex CLI
+0.147.0 reports stable hook support. Official OpenAI documentation requires
+review and trust of the exact non-managed hook definition through `/hooks` and
+records trust against its current hash.
+
+Hypothesis:
+Fixed no-target `repo-install` and `repo-rollback` operations, built on the
+existing descriptor-relative lifecycle and separated from the bounded CLI,
+will permit exact canonical activation and recovery without reactivating the
+failed repo skill or granting execution authority. A user-reviewed exact hook
+definition should then produce deterministic fresh-session plans with
+`execution_performed=false` and no routed tool execution.
+
+Solution Attempt:
+Split the lifecycle primitives into one adjacent private module, keep the pilot
+as a thin isolated CLI/router, and add fixed canonical operations that derive
+only their own repository root. Prove the lifecycle first in copied layouts,
+then rehearse canonical install and rollback, reinstall exact bytes, use the
+supported `/hooks` trust flow without bypass, and run three fresh plan-only
+sessions.
+
+Test:
+Capture RED evidence for the absent repo operations. Verify copied-layout
+install, idempotency, exact preservation, rollback, reinstall, path and content
+drift refusal, atomic failure reporting, hostile environment isolation, and
+anti-hardcoded-success behavior. Run focused branch coverage, adapter, ARK,
+and root regressions before canonical rehearsal. Verify the exact live hook in
+three fresh Codex sessions after trust.
+
+Success Criteria:
+- Repo operations derive one fixed canonical root and reject all caller targets.
+- Disposable operations retain their marker and canonical-refusal behavior.
+- Install and rollback mutate only the exact owned hook entry and script,
+  preserve unrelated config, and truthfully report committed cleanup failures.
+- The installed script is byte-identical to the reviewed candidate and mode
+  `0600`; no skill activation, global skill, dependency, MCP/cplt, or Graphify
+  execution is added.
+- Exact trust uses the supported `/hooks` review only; no trust bypass, manual
+  trust-state edit, or unrelated hook approval occurs.
+- Three fresh sessions return usable matching CMA-ARK plans with
+  `execution_performed=false`, no routed tool execution, retry, or fallback.
+- Focused branch coverage is at least 80%, relevant regressions pass, and code
+  plus security review have no blocking findings.
+
+Result:
+The missing canonical operations produced the expected initial RED: all three
+copied-layout tests failed because the existing parser rejected `repo-install`
+with exit 2. The bounded implementation then passed 23/23 focused tests with
+80.70% combined CLI/lifecycle branch coverage, 83/83 adapter tests, 33/33 ARK
+tests, and 166/166 root regressions. Code and security review both passed after
+three false-state cleanup paths were found and closed. The real canonical
+lifecycle installed, restored the original config SHA-256 exactly on rollback,
+and reinstalled the byte-identical mode-`0600` hook with no lock/temp residue.
+Exact trust was then granted only to the displayed project hook through
+`/hooks`; no broad trust or bypass was used. The first fresh ephemeral
+read-only Codex session exited 0 and returned a five-step generic `rg` plan with
+no tool calls, but its JSONL trace omitted the required target/query/plan
+digests, `success=true`, and literal `execution_performed=false` fields. It was
+therefore not a usable bound CMA-ARK plan. The remaining two sessions were not
+executed. The governed rollback removed the hook entry and script, restored the
+original config SHA-256
+`49ebbad6f600dbb37355f63e80bde9457a77023891a6bbca4157dee381abd071`,
+and left no lock/temp or skill surface.
+
+Decision:
+ROLLBACK
+
+Notes:
+The hook lifecycle implementation remains as a tested inactive recovery tool,
+but canonical activation is rejected by the fresh-host acceptance gate. The
+Codex-owned exact-definition trust record is inert after config removal and was
+not manually edited. Commit, push, deployment, global skill changes, routed
+tool execution, and the remaining two fresh sessions did not occur.
+
+## EXP-20260809-009 - Deterministic CMA-ARK Hook Transport
+
+Date: 2026-08-09
+Status: ROLLED_BACK
+
+Problem:
+The rolled-back repo-local skill activation depended on a model-generated
+subprocess call carrying request JSON on stdin. Three fresh Codex sessions
+discovered the skill, but none produced a usable host plan; the final attempt
+omitted stdin and failed closed with `invalid_request`.
+
+Evidence:
+EXP-20260809-008 records the three failed host attempts and governed rollback.
+The active Codex CLI reports stable hook support, and the official
+`UserPromptSubmit` contract supplies the user prompt to a repo-local command
+hook as JSON on stdin. The repository already contains one tracked private
+`.codex/hooks.json` with no active prompt hook.
+
+Hypothesis:
+A repo-local `UserPromptSubmit` hook that recognizes only the existing literal
+`$cma-ark <query>` grammar can translate the host event into the coordinator's
+compact JSON request exactly once without placing the raw query in argv or new
+persistent state. Descriptor-anchored install and rollback in a disposable
+copy can bound config/script mutations without claiming protection from a
+malicious process running as the same user.
+
+Solution Attempt:
+Build an inactive hook candidate and a separate disposable-only hook pilot.
+The handler validates the exact host event, invokes the existing plan-only
+coordinator through fixed literal argv and stdin, and emits only bounded
+sanitized hook context. The pilot uses Python 3.9 `dir_fd`, `O_NOFOLLOW`,
+relative atomic operations, and exact owned-content checks to add or remove one
+hook entry and script in a disposable repository. It does not activate the
+canonical repository.
+
+Test:
+Capture meaningful RED failures for missing hook transport and descriptor
+operations. Then verify exact invocation grammar, input boundaries, one
+coordinator delivery, query non-disclosure, hostile environment isolation,
+protocol failure handling, config preservation, idempotency, drift refusal,
+path-swap rejection, atomic cleanup, and anti-hardcoded-success behavior.
+
+Success Criteria:
+- Only an exact whole-prompt `$cma-ark <query>` event reaches the coordinator.
+- The raw query appears only in the coordinator stdin inherited from the host
+  prompt and never in argv, hook output, environment, or new files/state.
+- A valid request invokes the coordinator once and returns plan-only evidence
+  with `execution_performed=false`; invalid or contradictory evidence fails
+  closed without fallback or retry.
+- Disposable install and rollback preserve unrelated hooks, are idempotent,
+  refuse drift/symlinks/path replacement, and truthfully report committed
+  cleanup failures.
+- Focused branch coverage is at least 80%, relevant regressions pass, and an
+  always-success dummy fails the acceptance tests.
+- No canonical hook trust/activation, skill activation, global config,
+  dependency, MCP, cplt, Graphify, tool execution, commit, push, or deployment
   occurs.
 
 Result:
-RED tests reproduced ambient Python import injection, writable activation
-ancestors, concurrent installer-state races, file and directory identity drift,
-and false `not_applied` results after committed install/rollback mutations. The
-fixed implementation passed 58/58 adapter and disposable-pilot tests with 80%
-pilot branch coverage and 91% combined branch coverage. ARK passed 33/33 tests,
-the root ARK contracts passed 14/14, the candidate skill validator passed, and
-independent code and security reviews ended with no blocking findings. The
-canonical repository remained unactivated.
+The initial existence tests failed as expected because neither hook candidate
+nor hook pilot existed. The completed handler accepted only the exact literal
+invocation, delivered the compact coordinator request through stdin once,
+rejected malformed and hardcoded-success responses, and returned digest-only
+plan context. A real handler-to-coordinator-to-adapter-to-ARK black-box plan
+returned `success=true`, `execution_performed=false`, and selected `rg` without
+executing it. The disposable CLI installed and rolled back its exact hook entry
+and script while restoring unrelated hook configuration.
+
+Independent code review found and closed one swallowed combined
+publish/cleanup failure; the final branch reports
+`not_applied_cleanup_failed` when a residual staged script remains. Independent
+security review found and closed compact-to-pretty JSON size expansion that
+could strand an unreadable active config; encoded size is now rejected before
+publication and staged state is removed. Final focused tests passed 18/18 with
+85% combined branch coverage, the complete adapter suite passed 78/78, CMA-ARK
+root contracts passed 5/5, ARK passed 33/33, and the broader root suite passed
+166/166. Code and security re-reviews both returned PASS. The canonical hook
+config, hook trust, repo/global skill discovery, dependencies, and execution
+authority remained unchanged.
 
 Decision:
-ACCEPT. Keep the hardened launcher, runtime identity binding, and disposable
-install/rollback pilot as inactive repository-owned infrastructure. Any real
-`.agents/skills/cma-ark` activation remains a separate explicit approval and
-validation task.
+ACCEPT. Retain the inactive hook candidate and descriptor-anchored disposable
+pilot as the verified replacement transport design. Keep canonical hook trust
+and activation as a distinct future task requiring explicit approval.
 
-## EXP-20260809-006 - Inactive CMA-ARK Plan Skill Candidate
+Notes:
+Codex hook trust remains a separate user-controlled activation gate. This
+experiment proved the candidate and disposable lifecycle only; it did not
+silently trust or activate a repository hook.
+
+## EXP-20260809-008 - Repo-Local CMA-ARK Plan Activation
 
 Date: 2026-08-09
 Status: ROLLED_BACK
 
 Problem:
-The accepted CMA-ARK activation design has no reviewable Codex skill candidate.
-Creating a discovered skill now would grant premature runtime authority, while
-leaving only prose cannot prove explicit-only metadata, plan-only behavior, or
-the fixed adapter boundary.
+The reviewed CMA-ARK skill remains outside Codex discovery, so the repository
+cannot use its explicit-only, plan-only routing boundary. The disposable pilot
+correctly refuses the canonical repository and therefore cannot safely express
+the separately approved real activation.
 
 Evidence:
-`EXP-20260809-005` accepted a non-discovered candidate as the next separately
-approved task. Governor preflight found no duplicate CMA-ARK skill but corrected
-the candidate layout so the directory and skill name both remain `cma-ark`.
+EXP-20260809-007 accepted the hardened launcher, identity binding, and atomic
+disposable install/rollback pilot while reserving real repo-local activation
+for a separate explicit approval. That approval is now present, and the real
+`.agents/skills/cma-ark` path is absent.
 
 Hypothesis:
-A three-file candidate under
-`adapters/cma-ark/skill-candidate/cma-ark/`, initialized with the official skill
-creator and restricted to strict `text-search` planning, can provide a
-reviewable workflow without activation or execution authority.
+Adding fixed `repo-install` and `repo-rollback` operations that derive the
+canonical source root internally, while leaving disposable target validation
+unchanged, will permit a bounded repo-local activation without adding global or
+execution authority.
 
 Solution Attempt:
-Create only `SKILL.md`, explicit-only `agents/openai.yaml`, and a stdlib
-plan coordinator. The coordinator accepts one bounded query object, verifies a
-fixed isolated Python bootstrap, calls only the passive adapter's `plan`
-operation for the canonical CMA root, validates the complete response, and
-returns normalized zero-execution evidence.
+Reuse the existing exact manifest, private state, exclusive operation lock,
+atomic publication, identity-bound idempotency, drift-refusing rollback, and
+truthful committed-failure reporting. The new operations accept no target
+argument and can act only on the pilot's canonical repository root.
 
 Test:
-Capture meaningful RED failures for the absent candidate, then verify exact
-skill metadata, input bounds, bootstrap ordering, fixed process arguments,
-correlated adapter protocol, forged-success rejection, real fixed-adapter
-black-box planning, sentinel zero execution, at least 80 percent branch
-coverage, and all relevant regressions.
+Capture copied-layout RED evidence for the missing operations, then verify
+exact install, idempotency, rollback, drift refusal, pre-commit cleanup, and
+target-argument rejection. After GREEN regressions, execute the approved real
+install, verify plan-only zero-execution behavior, rehearse rollback, reinstall,
+and leave only the repo-local explicit skill active.
 
 Success Criteria:
-- The candidate exists only in the non-discovered name-matched source path.
-- Implicit invocation, `run`, approval/state, other intents, and tool execution
-  remain unavailable.
-- Invalid bootstrap, input, process, or adapter evidence fails closed before
-  any wider action.
-- The real black-box plan reports `execution_performed=false` while sentinel
-  tools remain untouched.
-- No activation, registry, audit, global, dependency, commit, or push change is
-  made.
+- Disposable operations continue rejecting the canonical repository.
+- Repo operations derive one fixed target and accept no `--target` input.
+- The installed surface equals the reviewed three-file candidate byte-for-byte
+  and retains `allow_implicit_invocation: false`.
+- Installed-path planning returns `execution_performed=false` and never invokes
+  routed `rg` or adapter `run` behavior.
+- Rollback removes only unchanged installer-owned state and final reinstall is
+  exact.
+- No global skill, dependency, MCP/cplt, Graphify, commit, push, or deployment
+  change occurs.
 
 Result:
-The candidate was initialized through the official skill creator and retained
-exactly three non-discovered files. Meaningful RED tests first exposed the
-missing candidate behavior, incomplete provenance type validation, post-hoc
-subprocess buffering, an ineffective zero-tool sentinel, boolean/integer JSON
-type confusion, and raw-query disclosure. The scoped fixes added exact
-correlation types, bounded streaming, a disposable-repository sentinel that is
-selected but never executed, and digest-only query reporting.
-
-The final focused suite passed 11/11 with 89 percent branch coverage. The
-complete adapter suite passed 40/40, ARK passed 33/33, scoped CMA governance
-regressions passed, the official skill validator passed, and `git diff
---check` passed. Independent code and security re-reviews returned PASS. The
-candidate remains absent from both repository discovery locations and made no
-global, registry, dependency, commit, push, or deployment change.
+Copied-layout repo operations passed exact install, idempotency, rollback,
+reinstall, drift refusal, target rejection, and pre-publication cleanup tests.
+The real lifecycle installed, verified a direct `success=true` plan with
+`execution_performed=false`, rolled back cleanly, and reinstalled exact files.
+Three fresh Codex sessions discovered the repo skill and never executed routed
+search, but none returned a usable plan: two failed under the macOS
+`/usr/bin/python3` shim, and the revised pinned-interpreter attempt omitted the
+required JSON stdin and returned fail-closed `invalid_request`. The governed
+installer then removed the repo-local discovery surface and state.
 
 Decision:
-ACCEPT
+ROLLBACK. Remove the canonical repo operations and the unproven bootstrap
+revision, preserve only the inactive EXP-20260809-007 candidate, and require a
+separately approved deterministic host input and descriptor-safe installation
+design before another activation attempt.
 
 Notes:
-This acceptance covers only the inactive source candidate. Future
-`.agents/skills/cma-ark/` activation remains blocked until the adapter
-entrypoint and symlink identity, child interpreter, and writable-PATH command
-resolution are pinned and independently verified. Activation requires a new
-task and explicit approval.
-
-## EXP-20260809-005 - Explicit CMA-ARK Activation Boundary
-
-Date: 2026-08-09
-Status: ROLLED_BACK
-
-Problem:
-The passive CMA-ARK adapter is implemented, but activation ownership, Codex
-skill scope, authenticated approval, capability rollout, sensitive output,
-Graphify coordination, and rollback are not yet defined as one executable
-governance contract.
-
-Evidence:
-The adapter and integration documents explicitly leave activation pending. The
-active user-global skill index has no CMA-ARK entry, no repository activation
-surface exists, and the final Phase 3 security review retained these items as
-activation gates.
-
-Hypothesis:
-A repo-local, non-discovered skill candidate with explicit-only invocation and
-a plan-only, text-search-first pilot can define the narrowest activation
-boundary without granting execution authority or creating a second router.
-
-Solution Attempt:
-Define the activation architecture, trust boundaries, staged capabilities,
-future test contract, governor checks, and rollback order in documentation.
-Do not create the candidate, activate a skill, change user-global state, or
-implement the coordinator in this experiment.
-
-Test:
-Start with a failing documentation contract, then require the completed design
-to encode explicit invocation, repo-only scope, outer identity binding,
-single-use approval, output handling, Graphify serialization, rollback, and
-out-of-scope boundaries. Run relevant CMA and ARK regressions plus independent
-code and security review.
-
-Success Criteria:
-- The initial pilot is limited to explicit `text-search` against exactly the
-  canonical CMA root.
-- Implicit invocation, direct run, approval reuse, retry, fallback, and global
-  promotion remain prohibited.
-- `structure` and `explore` have separate evidence gates.
-- Repo skill discovery remains plan-only until trusted host/user-role approval,
-  isolated Python bootstrap, and atomic replay/rate controls are proven.
-- The design does not create an active skill or mutate user-global state.
-- Rollback and future activation tests are deterministic and fail closed.
-
-Result:
-The documentation contract first failed because the activation design was
-absent. After the initial design passed 2/2 focused checks, code review found a
-HIGH target-scope widening and later two installation containment/idempotency
-findings. Security review found authenticated-approval, Python bootstrap,
-atomic replay/rate, rollback ownership, and adversarial-output gaps. Each
-affected contract was reopened with a meaningful failing assertion, narrowed,
-and reverified. The final design limits repo activation to a plan-only,
-canonical-root text-search pilot; execution remains fail-closed until trusted
-host attestation and all named runtime gates are implemented. Final code and
-security re-reviews returned PASS.
-
-Decision:
-ACCEPT
-
-Notes:
-This experiment defines architecture and future acceptance gates only. It does
-not create the candidate, install a discovered skill, implement the
-coordinator, authorize execution, or mutate user-global state.
-
-## EXP-20260809-004 - Passive CMA-ARK Adapter Implementation
-
-Date: 2026-08-09
-Status: ROLLED_BACK
-
-Problem:
-The approved CMA-ARK process-boundary design is not executable. CMA has no
-passive adapter that validates the v1 contract, binds an ARK plan to explicit
-approval evidence, or normalizes ARK subprocess results without duplicating
-routing.
-
-Evidence:
-`docs/CMA_ARK_ADAPTER_DESIGN.md` is accepted, while `adapters/cma-ark/` does not
-exist. The integration plan therefore still reports implementation pending.
-
-Hypothesis:
-A standard-library-only, one-request-per-process adapter using the fixed
-repository-owned `ARK/bin/ark` boundary can enforce the approved request,
-binding, approval, protocol, and exit contracts while leaving ARK as the sole
-router and remaining inactive by default.
-
-Solution Attempt:
-Add the passive adapter and RED-first unit, subprocess-integration, and
-black-box tests under `adapters/cma-ark/`. Do not modify functional ARK sources,
-activate a skill or registry entry, add dependencies, or implement the excluded
-CMA Graphify coordinator.
-
-Test:
-Capture meaningful RED failures before production files exist. Then verify
-exact request framing, fixed paths, plan/run binding, drift rejection, ARK
-protocol and exit normalization, bounded subprocess behavior, passive state,
-at least 80 percent adapter branch coverage, the unchanged ARK manifest, ARK
-tests, and relevant CMA governance regressions.
-
-Success Criteria:
-- Only the three approved read-only intents can reach ARK.
-- Planning performs no tool execution; denied runs perform no ARK run; an
-  approved unchanged plan executes exactly once.
-- Request, response, provenance, digest, status, and exit contracts fail closed.
-- Fixed launcher, config, source, target, tool, and graph identities are bound
-  and revalidated without request-controlled execution settings.
-- The adapter remains passive and stateless; activation and caller-side
-  Graphify serialization remain explicitly pending.
-- Adapter branch coverage is at least 80 percent and all scoped regressions pass.
-
-Result:
-The initial RED suite failed because the adapter package and launcher were
-absent. The completed stdlib adapter then passed 29 focused unit, subprocess,
-protocol, drift, and real fixed-ARK black-box tests with 82.81 percent branch
-coverage. The root passive contract passed 3/3, the unchanged ARK manifest
-passed 9/9, ARK passed 33/33, and orchestration, hypothesis, and record
-regressions passed 11/11, 7/7, and 19/19. Review fixes added symlink-free fixed
-resource revalidation, a bounded ARK JSON envelope large enough for both
-maximum tool streams, truthful unsupported-version status, and selected-tool
-PATH re-resolution before run. Final code and security reviews returned PASS.
-
-Decision:
-ACCEPT
-
-Notes:
-Approval JSON is propagated evidence, not authentication. The documented
-post-check/pre-exec race and direct-response repository-output exposure remain
-residual activation risks rather than claims solved by this implementation.
-Activation still requires authenticated approval and target authorization,
-interpreter identity binding, sensitive-response handling, replay/rate control,
-tested Graphify serialization, and acceptance of the documented final
-check-to-exec race. Graphify runtime behavior remains unverified because its
-executable is unavailable on the adapter's fixed PATH in this environment.
-
-## EXP-20260809-003 - CMA-ARK Adapter Process Boundary
-
-Date: 2026-08-09
-Status: ROLLED_BACK
-
-Problem:
-The first Phase 3 design review found that the adapter contract mixes a direct
-ARK Python-import boundary with ARK process-exit passthrough semantics, omits an
-exact run/error response schema, and claims tool-identity drift detection while
-the canonical plan leaves tool identity unverified.
-
-Evidence:
-The mandatory code review returned three HIGH findings and one MEDIUM finding.
-It identified the conflicting direct-import and `ark_exit_code` statements,
-missing result/error types and examples, a null selected-tool digest despite
-TOCTOU claims, and non-canonical digest placeholders.
-
-Hypothesis:
-Using the fixed repository-owned ARK CLI as the adapter's only ARK boundary,
-defining exact plan/run/error response examples, and requiring a resolved tool
-content/stat identity before a runnable plan will make exit origin, result
-normalization, and drift limits deterministic without duplicating ARK routing.
-
-Solution Attempt:
-Revise only the Phase 3 design contract. Bind the adapter to the absolute
-`ARK/bin/ark` launcher and config, define normalized result items and nullable
-error correlation fields, preserve the actual ARK subprocess exit separately
-from tool result exits, require a SHA-256/stat identity for runnable tools, use
-valid canonical digest examples, and state the residual post-check/pre-exec race.
-
-Test:
-Run a RED validator against the current contradictory design, then parse and
-validate all revised JSON examples, field types, digest encodings, exit origins,
-result cardinality, tool-identity requirements, and cross-document status. Run
-the monorepo contract and independent code/security review.
-
-Success Criteria:
-- The design chooses exactly one ARK integration boundary.
-- Plan, successful run, and malformed-request responses have deterministic
-  exact schemas and origin-aware exit fields.
-- A runnable plan cannot use an unverified or null selected-tool identity.
-- Canonical examples use valid encodings and only `explore` has a concurrency key.
-- TOCTOU guarantees are limited to observable pre-execution revalidation.
-- Existing ARK functional files and monorepo contracts remain unchanged.
-
-Result:
-The CLI-only boundary, exact request/plan/run/error schemas, canonical plan
-digest, tool and target identity binding, failed-run execution semantics, and
-honest truncation limits passed machine-readable validators. The monorepo
-contract passed 9/9 and diff/whitespace checks passed. The user-approved bounded
-continuation defined the complete POSIX/macOS ARK process range, signal-derived
-negative exits, wrapped tool-signal relation, and origin-aware overlap with
-adapter-reserved codes. Final code review and security review returned PASS.
-
-Decision:
-ACCEPT
-
-Notes:
-This experiment changes documentation only. Adapter implementation, activation,
-global configuration, dependencies, MCP, cplt, commit, and push remain outside scope.
-Revision after the first re-review: define `plan_sha256` over one exact canonical
-`plan` object shared by plan/run rather than either wire request; bind target
-device/inode identity; treat every spawned ARK run as execution even on failure;
-remove truncation booleans unavailable through the CLI contract; and define the
-exact normalized ARK plan and step schemas.
-Final revision after the second re-review: include adapter version, ARK schema,
-config/source digests, and selected-tool realpath inside the hashed plan binding
-rather than only in unhashed response provenance.
-User-approved bounded continuation: define the full observable ARK process-exit
-domain, distinguish normal and signal termination, preserve the original tool
-exit from valid ARK JSON, and make overlapping adapter-reserved codes
-unambiguous through nullable `ark_exit_code`.
-Security review retained non-blocking activation gates: approval JSON is not
-authentication; interpreter path and recursive source-manifest algorithms need
-pinning before activation; direct bounded output may expose repository secrets;
-the post-check/pre-exec race remains; and Graphify serialization depends on a
-tested CMA coordinator.
-
-## EXP-20260808-002 - Task Transition Gate Synchronization
-
-Date: 2026-08-08
-Status: ACCEPTED
-
-Problem:
-The active Codex global policy already stops at distinct task boundaries, but
-the portable Codex, Dolphin, Claude, and OpenCode policy sources do not all
-carry the same rule. A newly installed or refreshed runtime can therefore
-resume automatic task progression or interpret approval inconsistently.
-
-Evidence:
-`~/.codex/AGENTS.md` contains the complete Task Transition Gate, while
-`GLOBAL_AGENTS_TEMPLATE.md` and the four portable variant policies do not share
-that complete block. Active Dolphin, OpenCode, and native Claude CMA policy
-surfaces also lack it.
-
-Hypothesis:
-Adding one canonical semantic gate to every portable global policy and safely
-synchronizing only the three stale active runtime policy files will make task
-boundaries consistent without pausing the already approved steps inside one
-bounded task or overwriting unrelated runtime state.
-
-Solution Attempt:
-Add the canonical gate after Scope Lock in all five source policies, document
-the behavior, and update only stale active policies through targeted,
-permission-preserving backups. Preserve the already-correct active Codex file
-and the user-owned native Claude loader byte-for-byte.
-
-Test:
-Capture RED semantic policy, portable-install, and documentation tests; then
-verify focused and complete regressions, exact source/install contracts,
-targeted active-runtime parity, backup hashes, preserved modes, unchanged
-Codex and Claude loader hashes, diff integrity, and independent code/security
-review.
-
-Success Criteria:
-- Every portable policy enforces the six task-transition obligations.
-- The rule distinguishes a next distinct task from steps inside the same
-  explicitly approved bounded task.
-- Portable installs for Codex, Dolphin, Claude, and OpenCode expose the gate.
-- Active Codex and the Claude loader remain byte-identical to their pre-update
-  state; every changed active policy has an exact recoverable backup.
-- User documentation and changelog match verified behavior.
-- All tests and independent reviews pass without weakened assertions.
-
-Result:
-The initial semantic, portable-install, and documentation run produced 13
-expected RED subtest failures. The canonical gate was then added to all five
-source policies and the four user guides. A code-review finding exposed that
-the first negative fixture failed only because positive markers were absent;
-the replacement fixture kept the complete valid policy and added a conflicting
-every-step approval rule, reproduced the false pass, and now fails through an
-explicit conflict check.
-
-The focused suite passed 4/4 and the complete suite passed 145/145 without
-skips; `git diff --check` passed. Portable installs for all four variants expose
-the gate. Active Dolphin, OpenCode, and Claude CMA policies differ from their
-verified pre-state backups only by the canonical block, retain modes `0644`,
-`0644`, and `0600`, and have exact backups under the private `0700` recovery
-directory. Active Codex and the user-owned Claude loader retained their
-pre-update hashes and modes. Final independent code and security reviews
-returned PASS.
-
-Decision:
-ACCEPT
-
-Notes:
-The user approved Plan A and the mandatory orchestration chain. Commit and push
-remain outside scope.
-
-## EXP-20260808-003 - Additive Multi-Variant Project Initialization
-
-Date: 2026-08-08
-Status: ACCEPTED
-
-Problem:
-`codex-project-init --variant opencode` was applied to an already initialized
-project and reset shared project state. The command treats every variant
-selection as an exclusive new/reset initialization, so the same data-loss risk
-applies when adding Codex, Dolphin, Claude, or OpenCode to a project that
-already uses another runtime.
-
-Evidence:
-The init conflict list always archives `AGENTS.md`, `.codex/config.toml`, the
-shared prompt, and `.codex/template-state.json`, then copies a blank project
-template. Manifest schema 1 stores one `variant`; OpenCode replaces the Codex
-config entry instead of coexisting with it. The original project files remain
-recoverable in the private init archive and their hashes were captured before
-rollback.
-
-Hypothesis:
-If init distinguishes first/reset initialization from additive variant
-activation, preserves shared files byte-for-byte, and records an ordered set of
-active variants in a backward-compatible manifest migration, every supported
-runtime can coexist without resetting project configuration or customized
-variant files.
-
-Solution Attempt:
-Restore the exact pre-init project state, make existing-project init additive
-by default, require an explicit reset flag for destructive reinitialization,
-and evolve template state to represent multiple active variants plus the union
-of their managed files. Preserve customized and unrelated files.
-
-Test:
-Capture RED tests that initialize each variant after another variant and assert
-unchanged shared hashes, coexisting variant surfaces, manifest migration from
-schema 1, explicit reset behavior, customized-file preservation, symlink
-failure, and idempotency. Then run focused project-init/upgrade tests, the full
-regression suite, live additive OpenCode init on this repository, diff
-integrity, and security-oriented recovery checks.
-
-Success Criteria:
-- Adding any supported variant never replaces an existing `AGENTS.md` or
-  removes another variant's project files.
-- Codex, Dolphin, Claude, and OpenCode can all be represented as active in one
-  project manifest.
-- Schema 1 state migrates without losing file ownership or customization
-  evidence.
-- Destructive reset remains possible only through an explicit reset option and
-  keeps a private recovery archive.
-- The erroneous local init effects are fully reversed before the corrected
-  additive OpenCode activation is applied.
-- Relevant and complete tests pass without weakened assertions or skipped
-  cases.
-
-Result:
-The erroneous local init was reversed first: `AGENTS.md`, Codex config, the
-shared prompt, and schema-1 template state matched their captured pre-init
-hashes, the generated OpenCode project file was removed, and the private reset
-archive was moved into the external recovery backup. The valid global OpenCode
-runtime installation was retained.
-
-Meaningful RED tests reproduced blank `AGENTS.md` replacement, loss of other
-variant state, customized OpenCode config overwrite, the single-variant
-manifest limitation, absent explicit-reset behavior, incomplete standalone
-schema-1 migration, and same-second reset archive reuse. The implementation now
-uses additive existing-project init, ordered multi-variant schema 2 state,
-backward-compatible schema-1 migration, explicit `--reset`, and unique private
-init/upgrade archives.
-
-Focused project-init/upgrade tests passed 33/33 and the complete regression
-suite passed 152/152 without skips. Bash syntax, Python compilation, and diff
-integrity passed. Live additive OpenCode init on this repository preserved the
-exact `AGENTS.md`, `.codex/config.toml`, and shared-prompt hashes, produced
-`variants: [codex, opencode]`, kept the OpenCode config, used a `0700` recovery
-archive, and was idempotent on a second run. Security-oriented symlink,
-customized-config, secret-redaction, explicit-reset, and recovery tests passed.
-
-Decision:
-ACCEPT
-
-Notes:
-The user approved a direct implementation without an orchestration chain.
-Global OpenCode runtime installation is valid and remains in scope; only the
-project-reset behavior is being rolled back and redesigned.
-
-## EXP-20260808-004 - Fail-Closed Result Semantics
-
-Date: 2026-08-08
-Status: ROLLED_BACK
-
-Problem:
-The first ARK implementation passed its source tests but independent code review found configuration type gaps, zero-execution success paths, and optional documentation flags that did not affect routing.
-
-Evidence:
-`config.py` accepted boolean schema version `true`, leaked `TypeError` for malformed collection types including a nested Serena mode value, allowed runtime root `.`, and accepted malformed GitHub identities. `run --intent docs` returned exit code 0 despite `success=false`. An empty security profile returned `passed` with no steps. DeepWiki and Context7 enable flags produced identical plans. Security review later found ambient cplt credentials, sensitive scanner output emission, unbounded subprocesses, and a Graphify output symlink escape.
-
-Hypothesis:
-Enforcing one fail-closed invariant across parsing and routing—invalid input becomes `ConfigError`, and no executed or executable work can never be `passed`—will remove all four review findings without widening ARK's MVP.
-
-Solution Attempt:
-Add RED regression tests for malformed configuration types and identities, runtime-root containment, no-execution CLI exits, empty security profiles, explicit enabled documentation providers, credential-free cplt isolation, suppressed security findings, bounded subprocesses, and Graphify output containment; then make the smallest config/router/CLI changes required.
-
-Test:
-Run focused config, routing, and CLI tests before and after implementation, followed by the full suite, branch coverage, live CLI probes, and independent code review.
-
-Success Criteria:
-All new regression tests fail before the fix and pass afterward; invalid configuration exits 2 without traceback; every `run` path with zero steps exits nonzero; empty security cannot report success; docs flags and provider selection change the plan; full branch coverage remains at least 80%.
-
-Result:
-The regression cycles reproduced the configuration, result-semantics, credential exposure, sensitive-output, symlink, memory-bound, locale, process-group, and closed-pipe timeout findings before each scoped fix. The final suite passed 33/33 with 91% branch coverage. Reopened code review and security review both returned PASS with no blocking findings.
-
-Decision:
-ACCEPT
-
-Notes:
-The attempt remained limited to reviewer-identified config, router, runner, tests, and records. External tools and live MCP transports remain out of scope. Security review retained two non-blocking advisories: broader ambient environment exposure for non-cplt local tools and theoretical same-user symlink TOCTOU races.
-
-Migration note: This record was originally ARK-local `EXP-20260808-001`; it was remapped because that ID already belongs to CMA's Provider-Neutral OpenCode Runtime Variant.
-
-## EXP-20260809-001 - ARK Monorepo Test Discovery
-
-Date: 2026-08-09
-Status: ROLLED_BACK
-
-Problem:
-The documented root-relative ARK test command fails after monorepo adoption because CMA's root `tests` package shadows `ARK/tests` during unittest discovery.
-
-Evidence:
-Fresh coverage execution from the CMA root collected 28 ARK tests but produced one `_FailedTest`: `ARK/tests/test_cli.py` could not import `tests.test_config`. The same ARK suite previously passed 33/33 from the ARK working directory.
-
-Hypothesis:
-Declaring `ARK` as unittest's explicit top-level directory with `-t ARK` will preserve root-relative commands while resolving `tests.*` imports to `ARK/tests` instead of CMA's root test package.
-
-Solution Attempt:
-Require `-t ARK` in root-relative ARK discovery commands and leave ARK production code and tests byte-identical.
-
-Test:
-First add a failing monorepo contract assertion for `-t ARK`, then rerun the contract, the 33-test ARK suite, and fresh branch coverage from the CMA root.
-
-Success Criteria:
-All 33 ARK tests collect and pass from the CMA root, branch coverage remains at least 80%, no import or fixture error occurs, and the functional ARK hash manifest remains unchanged.
-
-Result:
-The contract first failed because neither authoritative command included `-t ARK`. With the explicit top-level directory, all 33 ARK tests passed from the CMA root with no import errors and fresh branch coverage reached 85%. The functional ARK hash manifest remained unchanged.
-
-Decision:
-ACCEPT
-
-Notes:
-This experiment changes only test invocation documentation and its monorepo contract; it does not authorize ARK runtime wiring or functional code changes.
-
-## EXP-20260809-002 - ARK Monorepo CLI Config Resolution
-
-Date: 2026-08-09
-Status: ROLLED_BACK
-
-Problem:
-The documented root-relative `ARK/bin/ark` commands resolve the default `ark.json` against the CMA working directory instead of the ARK module directory.
-
-Evidence:
-Independent code review executed `ARK/bin/ark doctor --json` from the CMA root. It exited 2 with `cannot read configuration` for the nonexistent root `ark.json`, while the contract test checked only textual command prefixes.
-
-Hypothesis:
-Passing the existing module config explicitly as `--config ARK/ark.json` in every root-relative command will make the documented interface executable without changing the already-reviewed launcher or runtime behavior.
-
-Solution Attempt:
-Make the monorepo contract execute the documented doctor command, require the explicit config argument on every example, and update the README and integration plan commands only.
-
-Test:
-Capture a RED failure by executing the current documented command from the CMA root, then require exit 0 and valid successful JSON after the documentation change. Rerun ARK, contract, and complete CMA suites.
-
-Success Criteria:
-Every documented ARK command names `ARK/ark.json`; the documented doctor command exits 0 from the CMA root with `status=passed` and `success=true`; functional ARK hashes remain unchanged.
-
-Result:
-The executable contract first reproduced exit 2 and the missing root `ark.json`. After adding the explicit config argument, the documented doctor command exited 0 from the CMA root with `status=passed` and `success=true`; the contract passed 9/9, the ARK suite passed 33/33, and functional ARK hashes remained unchanged.
-
-Decision:
-ACCEPT
-
-Notes:
-Automatic CMA routing, launcher behavior changes, global activation, and external tool installation remain outside this experiment.
-
-## EXP-20260804-003 - Atomic Evidence Claim Contract
-
-Date: 2026-08-04
-Status: ACCEPTED
-
-Problem:
-CMA requires one material claim per bullet and direct proof outside Claims, but
-does not explicitly prevent one bullet from combining independently verifiable
-outcomes. Codex can therefore enter repeated EV validation cycles or weaken a
-claim into a statement that output was reported.
-
-Evidence:
-An observed Codex/EV run repeatedly split test, review, gateway-health, and
-admin-capability assertions before GLM could bind each claim to direct proof.
-The final validation passed, but the repeated rewrites exposed missing atomic
-claim semantics in CMA rather than a need to weaken EV.
-
-Hypothesis:
-If CMA requires one independently verifiable outcome per claim, one coherent
-verbatim proof excerpt for that outcome, and semantic preservation during
-splitting, future evidence will bind cleanly without narrowing acceptance
-meaning or expanding EV.
-
-Solution Attempt:
-Add four prospective atomic-claim clauses to the existing Claims contract and
-verify the managed and portable records modules. Do not rewrite historical
-reports, alter EV, or synchronize the active global runtime.
-
-Test:
-Add source and portable-install contract tests before changing the records
-module. Include negative checks showing that formatting-only wording and a
-reporting-only downgrade do not satisfy the contract. Run focused and full CMA
-regression suites, independent code and security reviews, and EV validation of
-the new evidence report.
-
-Success Criteria:
-- Each claim bullet contains exactly one independently verifiable outcome.
-- One coherent verbatim proof excerpt outside Claims directly proves it.
-- Splitting preserves every original acceptance outcome.
-- Outcome claims cannot be weakened into reporting-only meta-claims.
-- Managed and portable records modules are byte-identical and satisfy the rule.
-- No EV, active global runtime, historical evidence, dependency, commit, push,
-  or deployment change occurs.
-
-Result:
-The targeted source and portable tests first failed 2/2 because the records
-module lacked the independently verifiable outcome clause. After the four
-prospective semantics were added, both targeted tests passed. The focused CMA
-records suite passed 17/17, the complete CMA suite passed 55/55, and
-`git diff --check` completed cleanly. Independent code and security reviews
-both passed. EV first returned `UNVERIFIED` for negated review-proof prose;
-after each PASS result was placed in its own direct proof sentence, the same
-six atomic claims returned `PASS` with `success=true` and no diagnostics.
-
-Decision:
-ACCEPT
-
-Notes:
-This experiment is intentionally limited to the prospective CMA records
-contract and its verification.
-Detailed evidence is recorded in
-`docs/reports/EVIDENCE_EXP-20260804-003_ATOMIC_CLAIM_CONTRACT_20260804.md`.
-
-## EXP-20260805-001 - Optional Evidence Mode
-
-Date: 2026-08-05
-Status: ACCEPTED
-
-Problem:
-CMA projects declare an evidence path but have no explicit switch controlling
-automatic evidence creation or validation. Evidence can therefore add cost and
-friction to low-risk work even after EV hooks are disabled.
-
-Evidence:
-The user approved optional evidence with exactly `enable | disable`, selected
-`disable` as the default, and requested the setting across all active CMA
-projects under `/Users/iyilmaz/WebStorm`.
-
-Hypothesis:
-An explicit fail-closed project field with missing treated as disabled will
-make evidence genuinely optional without weakening evidence quality when the
-mode is enabled or when the user explicitly requests it.
-
-Solution Attempt:
-Add `EVIDENCE_MODE: disable` to the project template and active CMA project
-configuration blocks. Gate only automatic evidence-report creation and
-automatic EV use in the records module. Preserve explicit user requests and
-all existing evidence quality rules.
-
-Test:
-Add RED tests for fresh-project defaults, configuration guidance, source and
-portable records semantics, missing values, invalid values, and explicit user
-requests. Run focused and full CMA suites, verify an explicit 17-project
-manifest, and preserve excluded archives, backups, worktrees, and variants.
-
-Success Criteria:
-- Only literal `enable` activates automatic evidence creation and validation.
-- Literal `disable` and a missing field keep automation disabled.
-- Invalid explicit values are reported and never enable automation.
-- Explicit user evidence requests remain applicable in either mode.
-- Fresh projects and all 17 active CMA projects declare `disable` exactly once.
-- Excluded copies and unrelated dirty changes remain untouched.
-- Active global CMA runtime, dependencies, commits, pushes, and deployment
-  remain unchanged.
-
-Result:
-The initial targeted run failed 3/3 because fresh projects omitted the field
-and the source and portable records modules lacked the mode contract. After the
-minimal framework change, the targeted tests passed 3/3, project-upgrade tests
-passed 6/6, and CMA lazy-runtime tests passed 20/20. The explicit rollout
-manifest verified exactly one `EVIDENCE_MODE: disable` declaration in each of
-17 active CMA projects. The complete CMA suite passed 60/60 and
-`git diff --check` completed cleanly. Code review passed. Security review
-confirmed that the project declarations are staged but not yet enforced by the
-active global runtime because its `CMA_RECORDS.md` lacks the new mode gate.
-After separate option A approval, the previous active records module was backed
-up at
-`~/.codex/archive/cma-evidence-mode-20260805_135615/CMA_RECORDS.md` with SHA-256
-`c3d4813491a493775db57f24b451e13c5b9168c5a15445113d1f33a72e9299ea`.
-Only the four EVIDENCE_MODE clauses were added to the active module; its new
-SHA-256 is
-`e8d6a962ea74990028baedea10f183726484e8fe64ba5f4995bb1c1d1921c065`
-and mode remains `0644`. Reopened code and security reviews both passed with
-no blocking findings.
-
-Decision:
-ACCEPT
-
-Notes:
-Active global runtime synchronization was performed only after separate option
-A approval. No evidence report was created because this project now declares
-`EVIDENCE_MODE: disable` and the user did not explicitly request one.
+Fresh Codex discovery loaded the repo-local skill, but both read-only and
+workspace-write host sessions returned fail-closed `process_failed` because the
+outer `/usr/bin/python3` developer-tool shim attempted a denied temporary cache
+write. The attempt was revised to invoke the coordinator through its already
+identity-pinned root-owned real interpreter binary; adapter and ARK child
+boundaries remained unchanged. That revision also failed host validation and
+was removed with the activation-only repo operations.
