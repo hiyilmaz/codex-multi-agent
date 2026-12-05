@@ -33,6 +33,45 @@ It is self-contained and does not depend on another agent runtime.
 
 ---
 
+## Cline in Zed
+
+Select `cline` for the Zed ACP agent. Existing Cline accounts and model
+preferences are reused. Install its CMA rules with
+`bin/codex-user-install --variant cline`. The project uses the shared
+`AGENTS.md`. See the [Cline profile](variants/cline/home/README.md).
+
+## Grok Build Variant
+
+The catalog includes `codex`, `claude`, `opencode`, `grok`, and `cline`; Codex remains
+its default. Install the Grok CMA projection using the existing native CLI:
+
+```bash
+bin/codex-user-install --variant grok
+~/.grok/bin/llm-grok version
+~/.grok/bin/llm-grok inspect --json
+bin/codex-project-init --variant grok /absolute/project/path
+```
+
+Native activation preserves existing `~/.grok/config.toml`, credentials,
+instructions, and unrelated assets. It preflights sources/destinations, rejects
+conflicting managed files and symlinks, writes private new assets, and records
+a recovery manifest. Existing instructions receive a snapshot and merge prompt.
+The `--force` flag is rejected for Grok. Alternate `--runtime-home` installs
+rewrite portable paths and preserve the native home.
+
+The launcher sets `GROK_HOME`, prevents self-recursion, disables background
+updates, and preserves arguments and exit status. It requires an installed
+`grok`; no CLI/dependency installation, authentication, or model selection is
+performed. `GROK_HOME` does not isolate vendor compatibility discovery.
+
+Grok shares the project's `AGENTS.md` and adds `.grok/config.toml`; this project
+config contains no provider/model/auth fields or enabled servers. Init/upgrade
+retain schema-2 ownership and preserve customized shared/config files. MCP
+configuration diffs are redacted. See [the variant guide](variants/grok/home/README.md)
+and [official Grok settings](https://docs.x.ai/build/settings).
+
+---
+
 ## Runtime Model
 
 The active reusable runtime surface lives under `~/.codex/`. Project
@@ -108,6 +147,9 @@ Installable runtime variants live under `variants/`:
 
 ## Quick Start
 
+Mutating user-global setup requires Node.js 22 or newer and `npx`. Help and
+variant discovery remain available without this runtime preflight.
+
 Install or refresh the default Codex runtime:
 
 ```bash
@@ -140,9 +182,26 @@ adapter always uses MCP verify-only mode:
 
 ```bash
 bin/cma-tools check
+bin/cma-tools check --json
 bin/cma-tools dry-run
 bin/cma-tools install
 ```
+
+Check an existing server before setup or upgrade. This portable, read-only
+command does not install packages or alter Codex configuration:
+
+```bash
+bin/cma-tool-check
+```
+
+It reports paths and versions for Node.js, npm, npx, Codex, Bubblewrap,
+Agent Browser, GitHub CLI, img-process, and Serena. Node.js 22+ and a working
+`codex mcp list` are required checks; missing optional tools remain visible as
+`MISSING` without making the inventory fail. Running it as root requires an
+explicit `--allow-root`; use `--show-mcp-output` only when the raw MCP listing
+is suitable for the current terminal or log. The script itself does not install
+or edit configuration, but it executes the tools resolved from the caller's
+trusted `PATH`; it cannot guarantee their behavior or impose a portable timeout.
 
 For a standalone installation without the CMA adapter:
 
@@ -221,7 +280,16 @@ bin/codex-setup
 Without `--variant`, setup asks whether to install all catalog variants. Answer
 yes to install every active variant without further selection questions; answer
 no to choose each variant individually. `--variant <id>` keeps the explicit
-single-variant flow.
+single-variant flow. Setup offers the official interactive `npx ctx7 setup`
+command with a default answer of no. Native Codex setup ends with a read-only
+tool health report. Use `--tools-mode skip` to omit it or `--tools-mode install`
+to explicitly install development tools.
+Context7 owns authentication and the resulting Claude Code, OpenCode, and Codex
+MCP, rule, and skill changes under the process user's global `HOME`. A custom
+`--runtime-home` does not redirect those Context7 targets. CMA never passes an
+API key on the command line, and a Context7 failure makes setup fail without a
+completion message. Context7 runs after CMA writes, so such a failure does not
+roll back runtime changes already completed by CMA.
 
 Initialize a project or add runtime variants:
 

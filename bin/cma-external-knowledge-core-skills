@@ -67,9 +67,9 @@ ROUTER_ROWS = (
     "| Version-specific library or framework documentation | Context7, required and lazy |",
 )
 ROUTING_HASHES = {
-    "codex": "b992032eaed3aeace9c4aa4dadc0ced1ac3ef904c15c297a00fdd742b76ed0b1",
-    "claude": "30ea3cf1ff96a30389577755a98d8703ca696a74eb01d434431d14ea863eb228",
-    "opencode": "23550457353055d958df21894495c9eda5aa2b90c835a2b3510b7e4dde9a4250",
+    "codex": "a8e7703daeeb6de8cfcfc961d649544f154252e00620980a74e5bea1a23e0151",
+    "claude": "976d24d5a504e5c3c5380b946102e5c18543f86ada71fd1e294b8ac5c4849b87",
+    "opencode": "dbd415e05b42d7ba9f93ac286a967f23713099286b51a71ebd95a27818a455c6",
 }
 SIGNALS = {
     "github": ("remote release", "remote pull request", "repository security advisory",
