@@ -75,9 +75,9 @@ ROUTER_ROWS = (
     "| Secret exposure | Betterleaks, conditional and redacted |",
 )
 ROUTING_HASHES = {
-    "codex": "a8e7703daeeb6de8cfcfc961d649544f154252e00620980a74e5bea1a23e0151",
-    "claude": "976d24d5a504e5c3c5380b946102e5c18543f86ada71fd1e294b8ac5c4849b87",
-    "opencode": "dbd415e05b42d7ba9f93ac286a967f23713099286b51a71ebd95a27818a455c6",
+    "codex": "a7494c72a5727872a179578d0fac3d1d02fd062d459ae5600267d5a0cd152557",
+    "claude": "80e2daec7b92344c62d18c7d5a8789c8bb5de373f54b6cb603bb399fce450d5b",
+    "opencode": "baf121adc7a8302dd75a11e49359c9c34f8c04cba120221bdfc868d66f335261",
 }
 SEMANTIC_CONTRACT_HASHES = {
     "opengrep": "e9b839b629dc9b8dc28766eb3dbba18f43b29d3d1a894a0ae0b90ad70a058b77",

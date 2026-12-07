@@ -65,7 +65,7 @@ prompts for MCP credentials, or writes credential storage. CMA always uses
 - Credentials resolve in environment → secure store → masked prompt order.
   macOS Keychain and Ubuntu libsecret adapters pass writes through stdin. A
   protected-file fallback enforces mode `0600`.
-- GitHub, Context7, DeepWiki, and Serena validation is read-only. The installer
+- GitHub, Context7, GitMCP, and Serena validation is read-only. The installer
   never initializes or scans a project.
 - Direct `cplt` downloads use a pinned release tag and SHA-256 checksum.
 

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "bin" / "cma-mcp-parity"
-NAMES = {"serena", "deepwiki", "github", "context7"}
+NAMES = {"serena", "gitmcp", "github", "context7"}
 
 
 def load_script():
@@ -28,7 +28,7 @@ class McpGlobalParityTests(unittest.TestCase):
         config.parent.mkdir(parents=True, exist_ok=True)
         config.write_text(
             '[mcp_servers.serena]\ncommand = "serena"\nargs = ["start-mcp-server", "--context=codex", "--project-from-cwd"]\nenabled = true\n'
-            '[mcp_servers.deepwiki]\nurl = "https://mcp.deepwiki.com/mcp"\nenabled = true\n'
+            '[mcp_servers.gitmcp]\nurl = "https://gitmcp.io/docs"\n'
             '[mcp_servers.github]\nurl = "https://api.githubcopilot.com/mcp/"\nbearer_token_env_var = "GITHUB_PAT_TOKEN"\nenabled = true\n'
             '[mcp_servers.context7]\nurl = "https://mcp.context7.com/mcp"\nbearer_token_env_var = "CONTEXT7_API_KEY"\nenabled = true\n'
             '[plugins."build-ios-apps@openai-curated-remote".mcp_servers.xcodebuildmcp]\nenabled = false\n'
@@ -71,6 +71,8 @@ class McpGlobalParityTests(unittest.TestCase):
             self.assertTrue(NAMES.issubset(claude["mcpServers"]))
             self.assertTrue(NAMES.issubset(opencode["mcp"]))
             self.assertNotIn("servers", opencode["mcp"])
+            self.assertNotIn("deepwiki", claude["mcpServers"])
+            self.assertNotIn("deepwiki", opencode["mcp"])
             self.assertEqual(claude["unmanaged"], {"keep": True})
             self.assertEqual(claude["mcpServers"]["serena"], {
                 "type": "stdio", "command": "serena",
@@ -80,7 +82,7 @@ class McpGlobalParityTests(unittest.TestCase):
                 "type": "local", "command": ["serena", "start-mcp-server", "--project-from-cwd"], "enabled": True,
             })
             for name, url, token in (
-                ("deepwiki", "https://mcp.deepwiki.com/mcp", None),
+                ("gitmcp", "https://gitmcp.io/docs", None),
                 ("github", "https://api.githubcopilot.com/mcp/", "GITHUB_PAT_TOKEN"),
                 ("context7", "https://mcp.context7.com/mcp", "CONTEXT7_API_KEY"),
             ):
@@ -96,6 +98,18 @@ class McpGlobalParityTests(unittest.TestCase):
                     self.assertNotIn("headers", opencode["mcp"][name])
             self.assertNotIn("ctx7sk-", json.dumps([claude, opencode]))
             self.assertEqual(self.run_parity(home).returncode, 0)
+
+    def test_custom_gitmcp_collision_preserves_user_configuration(self) -> None:
+        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+            home = Path(temporary)
+            config = home / ".claude.json"
+            original = '{"mcpServers":{"gitmcp":{"type":"http","url":"https://example.com/mcp"}}}'
+            config.write_text(original)
+            result = self.run_parity(home)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("existing_gitmcp_configuration_differs", result.stderr)
+            self.assertEqual(config.read_text(), original)
+            self.assertFalse((home / ".config/opencode/opencode.json").exists())
 
     def test_v2_opencode_shape_and_symlink_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
@@ -239,6 +253,20 @@ class McpGlobalParityTests(unittest.TestCase):
             with self.assertRaises(module.ParityError) as raised:
                 module.validate_codex_config(home)
             self.assertEqual(str(raised.exception), "invalid_codex_mcp")
+
+    def test_codex_parity_rejects_active_retired_provider(self) -> None:
+        module = load_script()
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            self.write_codex_config(home)
+            config = home / ".codex/config.toml"
+            original = config.read_text()
+            retired = '\n[mcp_servers.deepwiki]\nurl = "https://mcp.deepwiki.com/mcp"\n'
+            config.write_text(original + retired + 'enabled = false\n')
+            module.validate_codex_config(home)
+            config.write_text(original + retired)
+            with self.assertRaisesRegex(module.ParityError, "retired_codex_mcp_enabled"):
+                module.validate_codex_config(home)
 
     def test_symlinked_home_ancestor_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

@@ -25,7 +25,7 @@ except ModuleNotFoundError:
 EXPECTED = {"codex": "0.147.0", "claude": "2.1.121", "opencode": "1.18.17"}
 REQUIRED_ENVIRONMENT = ("GITHUB_PAT_TOKEN", "CONTEXT7_API_KEY")
 REMOTE = {
-    "deepwiki": {"type": "http", "url": "https://mcp.deepwiki.com/mcp"},
+    "gitmcp": {"type": "http", "url": "https://gitmcp.io/docs"},
     "github": {"type": "http", "url": "https://api.githubcopilot.com/mcp/",
                "headers": {"Authorization": "Bearer ${GITHUB_PAT_TOKEN}"}},
     "context7": {"type": "http", "url": "https://mcp.context7.com/mcp",
@@ -174,7 +174,7 @@ def validate_codex_config(home: Path) -> None:
         raise ParityError("invalid_codex_mcp") from exc
     expected = {
         "serena": {"command": "serena", "args": ["start-mcp-server", "--context=codex", "--project-from-cwd"], "enabled": True},
-        "deepwiki": {"url": "https://mcp.deepwiki.com/mcp", "enabled": True},
+        "gitmcp": {"url": REMOTE["gitmcp"]["url"], "enabled": True},
         "github": {"url": "https://api.githubcopilot.com/mcp/", "bearer_token_env_var": "GITHUB_PAT_TOKEN", "enabled": True},
         "context7": {"url": "https://mcp.context7.com/mcp", "bearer_token_env_var": "CONTEXT7_API_KEY", "enabled": True},
     }
@@ -191,7 +191,7 @@ def validate_codex_config(home: Path) -> None:
         if set(server) - allowed:
             raise ParityError("unapproved_codex_mcp_field")
         for key, value in fields.items():
-            actual = server.get(key)
+            actual = server.get(key, True if name == "gitmcp" and key == "enabled" else None)
             if key == "enabled":
                 if type(actual) is not bool or actual is not value:
                     raise ParityError("invalid_codex_mcp")
@@ -199,6 +199,10 @@ def validate_codex_config(home: Path) -> None:
                 raise ParityError("invalid_codex_mcp")
         if name == "context7" and "required" in server and (type(server["required"]) is not bool or server["required"] is not True):
             raise ParityError("invalid_codex_mcp")
+    if "deepwiki" in servers:
+        retired = servers["deepwiki"]
+        if not isinstance(retired, dict) or retired.get("enabled") is not False:
+            raise ParityError("retired_codex_mcp_enabled")
     xcode_sections = [servers.get("xcodebuildmcp")]
     plugins = data.get("plugins")
     plugin = plugins.get("build-ios-apps@openai-curated-remote", {}) if isinstance(plugins, dict) else {}
@@ -257,8 +261,13 @@ def main() -> int:
     open_mcp = opencode_data.setdefault("mcp", {})
     if not isinstance(open_mcp, dict) or "servers" in open_mcp:
         raise ParityError("unsupported_opencode_mcp_schema")
-    claude_mcp.update(claude_servers())
-    open_mcp.update(opencode_servers())
+    for servers, defaults in ((claude_mcp, claude_servers()), (open_mcp, opencode_servers())):
+        expected_gitmcp = defaults.pop("gitmcp")
+        if "gitmcp" in servers and servers["gitmcp"] != expected_gitmcp:
+            raise ParityError("existing_gitmcp_configuration_differs")
+        servers.setdefault("gitmcp", expected_gitmcp)
+        servers.update(defaults)
+        servers.pop("deepwiki", None)
     claude_mcp.pop("xcodebuildmcp", None)
     open_mcp.pop("xcodebuildmcp", None)
     changed = atomic_merge(((claude, claude_data), (opencode, opencode_data)), home)

@@ -4,6 +4,8 @@
 
 ## Archive Index (Previous 30 Dates)
 
+- [2026-08-07](CHANGELOG_ARCHIVE.md#2026-08-07)
+- [2026-08-06](CHANGELOG_ARCHIVE.md#2026-08-06)
 - [2026-08-05](CHANGELOG_ARCHIVE.md#2026-08-05)
 - [2026-08-04](CHANGELOG_ARCHIVE.md#2026-08-04)
 - [2026-08-01](CHANGELOG_ARCHIVE.md#2026-08-01)
@@ -17,6 +19,46 @@
 - [2026-06-11](CHANGELOG_ARCHIVE.md#2026-06-11)
 - [2026-06-10](CHANGELOG_ARCHIVE.md#2026-06-10)
 - [2026-05-22](CHANGELOG_ARCHIVE.md#2026-05-22)
+
+## 2026-12-07
+
+- Made GitMCP the sole public GitHub repository research provider across all six CMA variants. Retired DeepWiki from active routing, native activation, and managed local registrations. Report the evidence gap when GitMCP is unavailable or insufficient.
+
+- Verified blind GitMCP selection and a single DeepWiki fallback in OpenCode. Added bounded direct-provider Cline tests using per-call terminal approval.
+
+- Enabled the OpenCode and Cline local GitMCP routes after native connection and catalog checks. Recorded the incomplete blind direct-provider Cline turn.
+
+- Ported GitMCP-first routing to the five sibling variants and verified local Codex, Claude and Grok. Recorded the OpenCode and Cline verification gaps and the managed project rollout plan.
+
+- Added GitMCP-first source routing and a DeepWiki fallback to the native DeepSeek variant. Verified both paths in capped sessions, enabled the local overlay, and checked Gnet ACP startup.
+
+## 2026-12-06
+
+- Tested native specialist routing and an exact-policy upgrade. Two blind cases passed; DeepWiki exhausted its cap after retrieval, so the daily profile was not upgraded.
+
+- Verified direct Cline-to-DeepSeek inference and four focused tool responses, including an ast-grep coordinate correction. Recorded incomplete unprimed MCP acceptance across three Gnet-rule fixture cases.
+
+- Traced delayed specialist output to steps three through five, verified the Gnet fixture identity, and checked the installed Cline provider registry.
+
+- Verified four targeted native Harness cases and reran six regressions under headless. Recorded six current end-to-end passes, four capped final answers, and the direct-provider Cline correction.
+
+- Consolidated the four open native tool cases and the Cline billing blocker into a status report with evidence and closure criteria.
+
+- Tested three MCP providers in an isolated Zed profile. Harness advertised all three and used Context7 library resolution; none completed specialist acceptance.
+
+- Verified native Opengrep reporting and GitHub MCP retrieval through Zed. Reproduced the nested cplt failure and the Cline gateway billing block within nine additional requests.
+
+- Investigated specialist test blockers and documented a staged verification plan for Zed MCP forwarding, native scan reporting, nested isolation and Cline billing.
+
+- Recorded the 20-case specialist tool acceptance run for native Harness and Cline, including four end-to-end passes and the Cline gateway billing blocker.
+
+- Added an exact-version upgrade for the native Harness policy that retains the previous file and refuses customized profiles. EXP-20261206-002 verified the device boundary and held-change responses, followed by a blind lookup that returned the observed label without another discovery round.
+
+- Added native DeepSeek Harness user and project initialization with shared project identity, runtime-specific CMA routing and create-only skill installation.
+
+- DEC-20261206-Cline: Adopt the approved nine-module Cline profile with runtime-specific routing, skill dependencies, and scoped ACP tool checks.
+
+- Clarified the Cline SOB response style and direct-answer rule for requests covered by loaded context.
 
 ## 2026-12-05
 
@@ -695,110 +737,3 @@
 - [FIX] Enforced fail-closed configuration types, `.ark/runtime` containment, exact GitHub identities, nonzero no-execution exits, nonempty security evidence, and explicit docs providers (`EXP-20260808-004`).
 - [FIX] Rejected non-string Serena mode values with a controlled configuration error (`EXP-20260808-004`).
 - [SECURITY] Isolated cplt behind a minimal repo-local environment, suppressed sensitive scanner output, bounded subprocess duration/output while draining streams, terminated timed-out process groups, and rejected Graphify output symlink escapes (`EXP-20260808-004`).
-
-## 2026-08-07
-
-- [DOCS] Aligned CMA project guidance and the managed configuration prompt so
-  active-skill declarations exclude disabled-plugin and inactive-registry
-  entries, and refreshed the project instruction version to template 2.2.
-- [INFRA] EXP-20260807-002 aligned the self-hosted CMA project with Codex
-  template 2.2, created managed template state, and synchronized the selected
-  active global policy, runtime README, and orchestration gate.
-- [SECURITY] Preserved user configuration, setup preferences, status messages,
-  audit history, stricter record/archive overrides, credentials, sessions, and
-  unrelated runtime state through a verified five-file recovery backup and
-  targeted updates only.
-- [TEST] Verified project-template and active-runtime parity, preserved hashes,
-  valid TOML/JSON, managed upgrade idempotency, 52/52 focused checks, 122/122
-  complete regressions, and clean diff integrity.
-- [DOCS] Synchronized the English and Turkish runtime guides, command reference,
-  Claude variant README, and integration tracker with the completed native
-  Claude activation, recovery backup, rollback, force-rejection, and legacy
-  runtime preservation behavior.
-- [FEAT] EXP-20260807-001 changed Claude's default user-global runtime from the
-  isolated `.llm-runtimes/claude` path to native `${HOME}/.claude` with a
-  preservation-first CMA policy import and dedicated activation helper.
-- [SECURITY] Native activation rejects force, differing managed files,
-  incomplete sources, unsafe or equivalent-path bypasses, and partial backup
-  failures; new runtime paths use owner-only permissions regardless of umask.
-- [MIGRATION] Activated the current user's native Claude CMA surface with a
-  byte-identical policy backup while preserving existing settings, modes,
-  unrelated user state, and the legacy isolated runtime.
-- [TEST] Verified meaningful RED regressions, 10/10 activation checks, 17/17
-  installer checks, 17/17 Claude runtime checks, 122/122 complete regressions,
-  live source parity and idempotency, plus passing independent code and
-  security reviews.
-
-## 2026-08-06
-
-- [FEAT] EXP-20260806-011 added a portable Claude Code subagent restoration
-  prompt derived from the verified 12-agent Sonnet/Opus frontmatter matrix.
-- [SECURITY] Fail-closed explicit-target restoration unless the effective
-  `CLAUDE_CONFIG_DIR` equals the resolved target before delegation or writes.
-- [TEST] Verified Claude and installer suites at 17/17 each, complete
-  regressions at 112/112, isolated prompt hash parity, native Claude isolation,
-  and passing independent code/security reviews.
-- [FEAT] EXP-20260806-010 added a portable, token-conscious Codex subagent
-  restoration prompt with dynamic runtime-home resolution and the verified
-  12-role medium-only Terra/Sol matrix.
-- [SECURITY] Extended installer fail-before-write symlink validation to the
-  managed prompt directory and preserved existing prompts without force.
-- [TEST] Verified meaningful restoration and partial-mutation RED cases,
-  focused 5/5 checks, 17/17 installer tests, 21/21 runtime-contract tests,
-  11/11 orchestration tests, 111/111 complete regressions, active prompt hash
-  parity, and independent code/security review.
-- [CHORE] Normalized shared registry file endings across Codex, Dolphin, and
-  Claude while preserving byte-identical provider-neutral assets.
-- [FEAT] EXP-20260806-009 expanded the portable Claude Code runtime to full
-  Core CMA source parity with 12 native agents, four complete skills, eight
-  lazy modules, six registry records, and an exact 34-file home manifest.
-- [SECURITY] Hardened the shared Codex, Dolphin, and Claude record archive
-  helper against managed-parent symlink escapes using `O_NOFOLLOW` directory
-  descriptors and rollback registration before atomic writes.
-- [TEST] Added semantic Claude parity, truthful audit-history, external path
-  escape, and post-replace rollback regressions; verified 48/48 focused tests,
-  106/106 complete regressions, and clean independent code/security re-reviews.
-- [CHORE] Applied threshold-triggered terminal experiment compaction and
-  verified the active and split archives return `BELOW_THRESHOLD` without
-  losing experiment records.
-- [SECURITY] Extended project containment preflight to every managed template
-  parent for dry-run, apply, and initial-state operations.
-- [SECURITY] Rejected symlinked or non-directory project runtime parents before
-  init/upgrade confirmation or mutation to prevent path escape and partial reset.
-- [FIX] Classified terminal-less Claude assistant errors as failed outcomes
-  while retaining unverified status for genuinely missing terminal evidence.
-- [FIX] Made experiment archiving support contiguous split archive indexes and
-  append rotations to the latest validated part.
-- [CHORE] Excluded local Graphify indexes and reports from version control.
-- [FEAT] EXP-20260806-008 added an optional offline Claude Agent SDK adapter
-  pinned to `claude-agent-sdk==0.2.130` with bounded requests, restrictive
-  permissions, session contracts, truthful terminal mapping, and usage/cost
-  observability.
-- [SECURITY] Default-denied credential-backed SDK execution until a separately
-  approved Gate C executor provides per-call authorization, isolated state,
-  and a minimal child-process environment; fixed cancellation and terminal
-  error-metadata fail-closed findings from independent reviews.
-- [TEST] Verified 21/21 adapter tests at 92% coverage, frozen lock/sync, Python
-  compilation, `git diff --check`, 88/88 root regressions, and independent code
-  and security review without credentials or a real Claude request.
-- [FEAT] EXP-20260806-007 added a provider-aware native Claude runtime,
-  isolated `llm-claude` launcher, Markdown chain agents, safe settings, and an
-  `@AGENTS.md` project bridge with preservation-aware init and upgrade support.
-- [TEST] Verified 88/88 tests plus syntax, JSON, path-boundary, symlink,
-  no-overwrite, launcher, project dry-run, code-review, and security-review
-  checks without SDK, credential, active-runtime, commit, push, or deployment
-  changes.
-- [DOCS] Added a single status-tracked Claude integration task plan covering
-  native runtime parity, project migration, optional Agent SDK work, security
-  gates, verification, and rollback.
-- [INFRA] Installed the approved Codex CMA runtime on `blockmanpro`, preserving
-  existing `/root/.codex` state and initializing `/opt/blockman-platform-dev`
-  as a multi-repository CMA workspace without deployment or service changes.
-- [INFRA] Installed Ubuntu Node.js 18.19.1, npm 9.2.0, and pinned
-  `@openai/codex@0.146.1`; authentication remains intentionally unconfigured.
-- [TEST] Verified 60/60 local tests, archive integrity, isolated RED/GREEN,
-  no-overwrite sentinels, project conflict archiving, exact managed files,
-  configuration parsing, root-only artifacts, and Codex CLI startup.
-- [FIX] EXP-20260806-001 through EXP-20260806-006 documented executable-mode,
-  manifest-scope, SSH stdin-continuation, archive-regression, and scoped
-  assertion findings with bounded resolutions.

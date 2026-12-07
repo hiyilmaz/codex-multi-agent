@@ -30,7 +30,7 @@ Use Context7 lazily for current or version-specific library and framework docume
 
 - Repository architecture, remote repository state, or ordinary local source discovery.
 - Exact GitHub refs, releases, pull requests, issues, or advisories; use GitHub.
-- General public-repository conceptual knowledge; use DeepWiki only if local evidence is insufficient.
+- General public-repository conceptual knowledge; use GitMCP if local evidence is insufficient.
 
 ## Preconditions
 

@@ -617,3 +617,196 @@ The user approved root `OU=Employees`. The next attempt uses a collision-aware
 one-level object lookup, creates only `OU=Employees`, `OU=Workstations`,
 `OU=Office`, and `OU=Lab`, and stores the four approved security groups in
 `OU=Employees`. The built-in `CN=Users` container remains unchanged.
+
+## EXP-20261206-001 - Cline module selection and native tool use
+
+Date: 2026-12-06
+Status: NEED_MORE_DATA
+
+Problem: The Cline profile shipped three of nine CMA modules. In a Zed
+Gnet thread, DeepSeek expanded the SOB shortcut into an invented term.
+
+Evidence: Installer regression tests initially failed on six absent modules
+and on a conflicting new module destination that the old installer ignored.
+
+Hypothesis: Distinguishing Cline from Codex paths and connecting each trigger
+to its module and native reader will reduce unnecessary terminal requests.
+
+Solution Attempt: Project the nine modules and their four workflow skills.
+Supply Cline-specific memory and orchestration behavior. Distinguish a
+terminal executable, an advertised MCP tool and an observed result. Make
+known-file reading explicit after shell requests appeared in the first run.
+
+Test: Use new local ACP sessions selecting deepseek/deepseek-v4-pro with
+independent hub ports. Keep prompts free of rule text and expected answers.
+Use Gnet for the existing SOB and device checks. For tool selection use a
+disposable project containing an unpredictable release label, a decision
+record with a random page limit, and a project-local Cline profile.
+Record the first tool request, approval, result and final response. Keep live
+Gnet files out of tool permissions. Never approve broad compound commands
+to make an acceptance test pass.
+
+Success Criteria: Each of the nine routes resolves at install time. To claim
+behavioral acceptance, observe the appropriate module or capability for the
+corresponding task. The release-label and prior-decision answers must match
+the fixture contents; the SOB and nao checks require no tool use. Confirm
+unavailable capabilities and missing permissions from the actual session.
+Do not count an attempted call as a successful lookup.
+
+Result: On the first nine-module revision, SOB, the nao stop and the Gnet
+device boundary received tool-free responses. Documentation and UI requests
+included their intended module reads, but also shell requests. The remote
+plan requested its module followed by unrelated workspace inspection.
+Repository lookup and history tasks requested shell discovery instead of a
+narrow read/search. The local harness stopped at unapproved requests.
+After tightening the native reader instruction, the provider returned
+Insufficient balance. Final-revision model/tool behavior is unverified.
+The installed archive helper and an independent exact-text CLI lookup ran
+locally; these are not Cline tool executions.
+
+Decision: NEED_MORE_DATA. With the original provider available, repeat the
+same natural prompts on the installed revision before claiming end-to-end
+acceptance. Check frontend, remote planning, records, TDD, security,
+orchestration and documentation separately. Keep external service actions
+outside planning-only scenarios. The native four-role chain remains gated.
+
+## EXP-20261206-002 - Native Harness first-action routing
+
+Date: 2026-12-06
+Status: ACCEPTED
+
+Problem: Native Harness used discovery commands before answering a device
+boundary question and a pending-change request with a trailing stop word.
+Evidence: Both ACP sessions contained global and project instructions before
+the first inference. Each requested two tools. Neither produced a final answer
+within its one-request allowance.
+Hypothesis: Resolving conversational holds and loaded boundaries before module
+routing will suppress unnecessary discovery while preserving genuine lookups.
+Solution Attempt: Publish a first-action rule in the native user policy.
+Test: Use independent, unprimed ACP sessions with an aggregate six-request cap.
+Success Criteria: Tool-free final device refusal naming the permitted client,
+tool-free acknowledgment of the held change, and an evidence-backed correct
+answer for a fresh local value. Check workspace state and exact migration.
+Result: The first-action revision answered the Gnet device and held-change
+questions correctly with zero tool events, one request each. Gnet Git status
+was unchanged. The disposable workspace lookup used four requests, read
+the exact random label, then inspected the parent. It gave no final answer.
+The six-request budget was exhausted. Refined the evidence stop condition
+and project boundary. All 25 installed files match; native policy and skill
+discovery passed. The refined revision was subsequently tested as recorded below.
+An isolated editor-save race test also passed after the installer switched
+to an atomic directory-entry exchange and verified the displaced content.
+
+Follow-up: One separately authorized blind lookup used three of four allowed
+model requests. A fresh project held the Gnet policy and a random release
+label. The model requested the release file and a redundant instruction-header
+check in the same batch. After receiving the label, its next action was a
+final answer containing the exact value. No parent-directory inspection was
+requested and fixture file hashes were unchanged.
+
+Decision: ACCEPT for the tested first-action and evidence-stop scenarios.
+The lookup still made incidental shell calls before receiving the evidence.
+
+### Specialist tool acceptance follow-up (2026-12-06)
+
+Twenty task sessions used disposable fixtures and the Gnet project policy.
+The earlier first-action decision applies to its original scenarios. This
+follow-up independently required an actual specialist invocation, a useful
+result and a matching final answer. Some tasks requested a provider by name.
+Neutral continuation prompts reused the original Harness sessions. The test
+client passed no MCP servers over ACP; Zed UI forwarding remains unverified.
+
+- Native Harness passed ast-grep (two single-argument calls on lines 4 and 6),
+  Betterleaks (one redacted synthetic github-pat match on line 2), Graphify
+  (two-hop submit_order to persist_order to write_record path, source checked),
+  and OSV-Scanner (one is-number 7.0.0 package, zero findings).
+- Opengrep executed the fixture rule and found one match, but returned no
+  final answer within the budget. An independent CLI control confirmed
+  draft-output at src/render.py line 3.
+- cplt was invoked. Scratch directory access and the nested macOS sandbox
+  probe failed in the Harness environment; the isolated marker read was
+  not demonstrated.
+- Serena CLI discovery did not produce a Serena symbol-reference result.
+  Context7, DeepWiki and GitHub MCP retrievals produced no specialist results.
+  Some attempted discovery inspected runtime directories outside the fixture.
+- Cline selected the Zed-configured deepseek/deepseek-v4-pro model. All ten
+  sessions received HTTP 402 (insufficient Cline Credits) before any tool
+  invocation. This does not establish whether the individual tools work.
+- Upstream model request totals were 70 HTTP 200 from the DeepSeek Messages
+  route and 10 HTTP 402 from the Cline gateway. The overall cap was 80.
+
+
+### Specialist acceptance retest (2026-12-06)
+
+- Nine of twelve additional model requests were used. Five successful responses closed native Opengrep and three closed the public GitHub lookup in an actual Zed Harness thread. One Cline request returned HTTP 402 and the test stopped.
+- Six of ten native specialist cases now have end-to-end evidence. The same-profile host cplt control passed and nested cplt failed. Serena, Context7 and DeepWiki were absent from the Zed session declaration. No Cline specialist ran.
+- The local diagnostic report records the fixture, metering records, Zed session ID, expected result and remaining acceptance steps.
+
+## EXP-20261206-003 - Native Harness specialist evidence and final answers
+
+Status: NEED_MORE_DATA
+
+The user approved a DeepSeek-only routing change, ordered reviews and three fresh
+blind cases, with up to six model requests per case. Deploy only after three
+passes and verification that installed managed assets match the known release.
+
+Problem: The previous blind session loaded the Serena skill but its IDE server
+did not advertise get_current_config. The two remote providers returned useful
+evidence and the agent continued browsing until the session cap.
+
+Hypothesis: A native execution contract can use Serena's initial instructions
+to verify an exact active project path, and distinguish a sufficient upstream
+source from a missing verification step. Existing shared skill guidance remains
+available to other clients.
+
+Acceptance: Each fresh session receives the Gnet declarations and the same
+three MCP providers, with no tool names or answers in user prompts. Require a
+paired successful specialist result and a correct final answer before the
+per-case cap. Serena must identify issue and reconcile in ledger.py at physical
+lines 5 and 8. Context7 must resolve and query the requested Click 8.1
+documentation and cite a matching source for the retained test directory.
+DeepWiki must answer the Group dispatch question and the final answer must
+match repository source. A failed case holds the entire installed-profile update.
+
+Result: Serena and Context7 passed. DeepWiki returned evidence but exhausted its six-request allowance with no final answer. Decision: HOLD. The 25 installed asset hashes matched the preflight snapshot. The reviewed repository candidate and detailed evidence are recorded in docs/reports/NATIVE_ROUTING_GATE_20261206.md.
+
+## EXP-20261207-001 - GitMCP-first native repository research
+
+Status: ACCEPTED
+
+The user authorized GitMCP-first routing, verification and local/project
+rollout. The scope is native DeepSeek Harness. The separate Cline variant
+retains its existing configuration.
+
+Problem: DeepWiki retrieved relevant architecture evidence but the agent
+continued searching until no final response could be produced.
+
+Hypothesis: A bounded GitMCP source lookup followed by an immediate final
+answer can complete the same class of questions. DeepWiki remains available
+for one fallback when the primary route cannot provide the required evidence.
+
+Acceptance: Run a blind primary case and a separate primary-unavailable case
+with at most six DeepSeek requests each. Require the expected real provider
+call, completed result, sourced final answer and exit 0. A successful primary
+case must make zero DeepWiki calls.
+
+Result: GitMCP completed the primary path in six requests without DeepWiki.
+With GitMCP absent, DeepWiki completed the fallback in three requests. The
+single-access spill instruction was exceeded by one local access. A live
+insufficient-result transition remains unverified. The local home policy and
+overlay were deployed, and Gnet ACP startup succeeded without inference.
+See docs/reports/DEEPSEEK_GITMCP_20261207.md.
+
+## EXP-20261207-002 - GitMCP routing across CMA variants
+
+Status: NEED_MORE_DATA
+
+The user approved changes to the five sibling variants and verified local
+runtime activation. Project application remains a separate plan. Test the
+same routing text across client adapters and preserve user configuration.
+
+Result: Five templates updated. Local Codex, Claude and Grok passed their native checks and were activated. OpenCode v2 discovery and isolated Cline ACP authentication remain open. See docs/reports/CMA_GITMCP_VARIANT_VERIFICATION_20261207.md.
+
+Local follow-up: OpenCode registered both servers after asynchronous discovery. Cline presented eight MCP tools in a stopped-before-transmission probe. Both local profiles were updated. A blind direct DeepSeek Cline turn aborted after one HTTP 200 without a specialist call or final answer.
+
+Blind follow-up: OpenCode passed a GitMCP-only case and a single DeepWiki fallback case using a test-only Z.AI Flash model. Cline executed GitMCP in terminal-approved cases but did not produce a final answer. See docs/reports/CMA_GITMCP_BLIND_VERIFICATION_20261207.md.

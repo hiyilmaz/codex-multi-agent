@@ -359,6 +359,7 @@ RUNTIME_HOMES=()
 TOOLS_CODEX_HOME=""
 for variant in "${VARIANT_IDS[@]}"; do
   DEFAULT_RUNTIME_HOME="$(variant_default_home "$variant")"
+  if [[ "$variant" == "deepseek" ]]; then DEFAULT_RUNTIME_HOME="${DSH_HOME:-$DEFAULT_RUNTIME_HOME}"; fi
   selected_home="$(ask_value "$variant runtime home dizini" "${RUNTIME_HOME:-$DEFAULT_RUNTIME_HOME}")"
   selected_home="$(expand_home_path "$selected_home")"
   if [[ "$variant" == "codex" ]]; then

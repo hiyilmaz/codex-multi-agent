@@ -123,7 +123,7 @@ def projected_files(runtime: Path, source_root: Path) -> dict[Path, bytes]:
     for path in sorted(source.rglob("*")):
         if path.is_symlink():
             raise ValueError(f"refusing symbolic link source: {path}")
-        if path.is_dir():
+        if path.is_dir() or path.relative_to(source).parts[:2] == ("skills", "deepwiki"):
             continue
         validate_path(path)
         _, content = read_regular(path, "Grok source")

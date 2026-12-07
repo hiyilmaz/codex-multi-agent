@@ -199,10 +199,10 @@ def expected_sections() -> dict[str, tuple[Any, str]]:
                 "implicit_invocation": {
                     "allow_implicit_invocation": True,
                     "opted_in_skill_ids": [
-                        "graphify", "serena", "ast-grep", "deepwiki", "github",
+                        "graphify", "serena", "ast-grep", "github",
                         "opengrep", "osv-scanner", "betterleaks", "context7",
                     ],
-                    "excluded_skill_ids": ["cplt"],
+                    "excluded_skill_ids": ["cplt", "deepwiki"],
                     "required_evals": [
                         "explicit-positive", "natural-positive", "negative",
                         "overlap-boundary", "tool-unavailable",
@@ -212,7 +212,7 @@ def expected_sections() -> dict[str, tuple[Any, str]]:
                 "disabled_core_ids": [],
                 "config_entries": [
                     "mcp_servers.serena.enabled=true",
-                    "mcp_servers.deepwiki.enabled=true",
+                    "mcp_servers.gitmcp.enabled=true",
                     "mcp_servers.github.enabled=true",
                     "mcp_servers.context7.enabled=true",
                     "mcp_servers.context7.required=true",

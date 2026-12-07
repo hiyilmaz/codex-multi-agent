@@ -1,0 +1,15 @@
+[
+  {
+    "insert": [
+      {
+        "id": "cma-public-repo-gitmcp",
+        "name": "@deepseek-ai/dsh-mcp-client",
+        "config": {
+          "serverName": "gitmcp",
+          "transport": "streamable-http",
+          "url": "https://gitmcp.io/docs"
+        }
+      }
+    ]
+  }
+]

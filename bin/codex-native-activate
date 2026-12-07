@@ -18,21 +18,20 @@ from pathlib import Path
 
 
 SKILLS = (
-    "graphify", "serena", "ast-grep", "deepwiki", "github", "opengrep",
+    "graphify", "serena", "ast-grep", "github", "opengrep",
     "osv-scanner", "betterleaks", "context7", "cplt",
 )
 MCP_FLAGS = {
     "mcp_servers.serena": {"enabled": True},
-    "mcp_servers.deepwiki": {"enabled": True},
     "mcp_servers.github": {"enabled": True},
     "mcp_servers.context7": {"enabled": True, "required": True},
 }
 MCP_SECTION_DEFAULTS = {
+    "mcp_servers.gitmcp": ('url = "https://gitmcp.io/docs"\n', 'enabled = true\n'),
     "mcp_servers.serena": (
         'command = "serena"\n',
         'args = ["start-mcp-server", "--context=codex", "--project-from-cwd"]\n',
     ),
-    "mcp_servers.deepwiki": ('url = "https://mcp.deepwiki.com/mcp"\n',),
     "mcp_servers.github": (
         'url = "https://api.githubcopilot.com/mcp/"\n',
         'bearer_token_env_var = "GITHUB_PAT_TOKEN"\n',
@@ -512,7 +511,10 @@ def _merge_mcp_flags(text: str) -> str:
         lines.append(f"[{section_name}]\n")
         lines.extend(defaults)
         sections = _sections(lines)
-    managed_sections = set(MCP_FLAGS)
+    flags_by_section = dict(MCP_FLAGS)
+    if "mcp_servers.deepwiki" in sections:
+        flags_by_section["mcp_servers.deepwiki"] = {"enabled": False}
+    managed_sections = set(flags_by_section)
     for name, (start, stop) in sections.items():
         if name in managed_sections and any(
             QUOTED_MANAGED_KEY.match(line) for line in lines[start + 1:stop]
@@ -528,12 +530,12 @@ def _merge_mcp_flags(text: str) -> str:
         if xcode_match:
             if _section_bool(lines, start, stop, "enabled") is True:
                 raise ActivationError("xcodebuildmcp_enabled")
-    for section_name, flags in MCP_FLAGS.items():
+    for section_name, flags in flags_by_section.items():
         lines = _merge_section(lines, section_name, flags)
     merged = "".join(lines)
     verified_lines = merged.splitlines(keepends=True)
     verified_sections = _sections(verified_lines)
-    for section_name, flags in MCP_FLAGS.items():
+    for section_name, flags in flags_by_section.items():
         start, stop = verified_sections[section_name]
         for key, expected in flags.items():
             if _section_bool(verified_lines, start, stop, key) is not expected:

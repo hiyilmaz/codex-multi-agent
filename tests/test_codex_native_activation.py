@@ -19,7 +19,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 ACTIVATOR = ROOT / "bin" / "codex-native-activate"
 SKILLS = (
-    "graphify", "serena", "ast-grep", "deepwiki", "github", "opengrep",
+    "graphify", "serena", "ast-grep", "github", "opengrep",
     "osv-scanner", "betterleaks", "context7", "cplt",
 )
 
@@ -97,6 +97,9 @@ class CodexNativeActivationTests(unittest.TestCase):
         context = config.split("[mcp_servers.context7]", 1)[1].split("[", 1)[0]
         self.assertIn("enabled = true", context)
         self.assertIn("required = true", context)
+        retired = config.split("[mcp_servers.deepwiki]", 1)[1].split("[", 1)[0]
+        self.assertIn("enabled = false", retired)
+        self.assertIn("https://example.invalid/deepwiki", retired)
         xcode = config.split("xcodebuildmcp]", 1)[1]
         self.assertIn("enabled = false", xcode)
         self.assertTrue((self.codex / "registry/modules/CMA_REPO_TOOLS.md").is_file())

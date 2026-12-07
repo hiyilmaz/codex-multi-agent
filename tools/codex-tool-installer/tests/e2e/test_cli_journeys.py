@@ -20,7 +20,7 @@ class ConfiguredRunner:
         if tuple(command[:3]) == ("codex", "mcp", "get"):
             name = command[3]
             urls = {
-                "deepwiki": "https://mcp.deepwiki.com/mcp",
+                "gitmcp": "https://gitmcp.io/docs",
                 "github": "https://api.githubcopilot.com/mcp/",
                 "context7": "https://mcp.context7.com/mcp",
             }
@@ -56,10 +56,10 @@ class ConcurrentConfigEditTransport:
         return {"isError": True}
 
 
-class HealthyDeepwikiTransport:
+class HealthyGitMCPTransport:
     def request(self, name, method, params, environ):
         if method == "tools/list":
-            return {"tools": [{"name": item} for item in ("ask_wiki_question", "read_wiki_contents", "read_wiki_structure")]}
+            return {"tools": [{"name": item} for item in ("fetch_generic_documentation", "fetch_generic_url_content", "search_generic_code")]}
         return {"content": [{"type": "text", "text": "ok"}]}
 
 
@@ -71,7 +71,7 @@ class SelectiveMcpTransport:
         if name in self.broken:
             return {"tools": []} if method == "tools/list" else {"isError": True}
         tools = {
-            "deepwiki": ("ask_wiki_question", "read_wiki_contents", "read_wiki_structure"),
+            "gitmcp": ("fetch_generic_documentation", "fetch_generic_url_content", "search_generic_code"),
             "github": ("search_repositories",),
             "context7": ("resolve-library-id", "query-docs"),
         }
@@ -100,9 +100,9 @@ class CliJourneyTests(unittest.TestCase):
     def test_check_rejects_an_effective_mcp_endpoint_mismatch_without_a_network_call(self):
         class WrongEndpointRunner(ConfiguredRunner):
             def run(self, command, **kwargs):
-                if tuple(command[:4]) == ("codex", "mcp", "get", "deepwiki"):
+                if tuple(command[:4]) == ("codex", "mcp", "get", "gitmcp"):
                     return CommandResult(0, json.dumps({
-                        "name": "deepwiki", "enabled": True,
+                        "name": "gitmcp", "enabled": True,
                         "transport": {"type": "streamable_http", "url": "https://other.invalid/private-sentinel"},
                     }))
                 return super().run(command, **kwargs)
@@ -117,7 +117,7 @@ class CliJourneyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             config = root / "config.toml"
-            original = b'[mcp_servers.deepwiki]\nurl = "https://mcp.deepwiki.com/mcp"\n'
+            original = b'[mcp_servers.gitmcp]\nurl = "https://gitmcp.io/docs"\n'
             config.write_bytes(original)
             output = io.StringIO()
             transport = ForbiddenTransport()
@@ -130,10 +130,10 @@ class CliJourneyTests(unittest.TestCase):
             self.assertFalse(transport.called)
             self.assertEqual(original, config.read_bytes())
             report = output.getvalue()
-            deepwiki = next(tool for tool in json.loads(report)["tools"] if tool["name"] == "deepwiki")
-            self.assertEqual("INVALID_CONFIG", deepwiki["checks"]["mcp_config"]["status"])
-            self.assertIn("endpoint does not match", deepwiki["checks"]["mcp_config"]["detail"])
-            self.assertEqual("NOT_CHECKED", deepwiki["checks"]["mcp_connection"]["status"])
+            gitmcp = next(tool for tool in json.loads(report)["tools"] if tool["name"] == "gitmcp")
+            self.assertEqual("INVALID_CONFIG", gitmcp["checks"]["mcp_config"]["status"])
+            self.assertIn("endpoint does not match", gitmcp["checks"]["mcp_config"]["detail"])
+            self.assertEqual("NOT_CHECKED", gitmcp["checks"]["mcp_connection"]["status"])
             self.assertNotIn("private-sentinel", report)
 
     def test_check_reports_independent_cli_mcp_and_project_checks(self):
@@ -147,7 +147,7 @@ class CliJourneyTests(unittest.TestCase):
                     return CommandResult(0, "Serena 1.7.0\n")
                 return super().run(command, **kwargs)
 
-        class LoggingTransport(HealthyDeepwikiTransport):
+        class LoggingTransport(HealthyGitMCPTransport):
             def __init__(self):
                 self.methods = []
 
@@ -158,7 +158,7 @@ class CliJourneyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             config = root / "config.toml"
-            original = b'[mcp_servers.deepwiki]\nurl = "https://mcp.deepwiki.com/mcp"\n[mcp_servers.serena]\ncommand = "serena"\n'
+            original = b'[mcp_servers.gitmcp]\nurl = "https://gitmcp.io/docs"\n[mcp_servers.serena]\ncommand = "serena"\n'
             config.write_bytes(original)
             serena = root / "serena"
             serena.write_text("", encoding="utf-8")
@@ -181,8 +181,8 @@ class CliJourneyTests(unittest.TestCase):
             self.assertEqual("NOT_CHECKED", tools["serena"]["checks"]["project_context"]["status"])
             self.assertEqual("NOT_CHECKED", tools["serena"]["checks"]["mcp_call"]["status"])
             for stage in ("mcp_config", "mcp_connection", "mcp_tool_names", "mcp_call"):
-                self.assertEqual("HEALTHY", tools["deepwiki"]["checks"][stage]["status"])
-            self.assertEqual([("deepwiki", "tools/list"), ("deepwiki", "tools/call")], transport.methods)
+                self.assertEqual("HEALTHY", tools["gitmcp"]["checks"][stage]["status"])
+            self.assertEqual([("gitmcp", "tools/list"), ("gitmcp", "tools/call")], transport.methods)
             self.assertEqual([(str(serena), "--version")], [call for call in runner.commands if call[0] == str(serena)])
             self.assertEqual(original, config.read_bytes())
             self.assertTrue(payload["summary"]["config_preserved"])
@@ -209,11 +209,11 @@ class CliJourneyTests(unittest.TestCase):
                     self.assertEqual(expected, tools["serena"]["checks"]["mcp_config"]["status"])
                     self.assertEqual("HEALTHY", tools["serena"]["checks"]["cli_version"]["status"])
 
-    def test_verify_only_check_reports_deepwiki_failure_without_mutating_config(self):
+    def test_verify_only_check_reports_gitmcp_failure_without_mutating_config(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             config = root / "config.toml"
-            original = b'[mcp_servers.deepwiki]\nurl = "https://mcp.deepwiki.com/mcp"\n'
+            original = b'[mcp_servers.gitmcp]\nurl = "https://gitmcp.io/docs"\n'
             config.write_bytes(original)
             output = io.StringIO()
             with redirect_stdout(output):
@@ -227,7 +227,7 @@ class CliJourneyTests(unittest.TestCase):
                 )
             self.assertEqual(1, code)
             self.assertEqual(original, config.read_bytes())
-            self.assertIn("mcp_tool_names: BROKEN — Upstream MCP tool names changed; missing=ask_wiki_question", output.getvalue())
+            self.assertIn("mcp_tool_names: BROKEN — Upstream MCP tool names changed; missing=fetch_generic_documentation", output.getvalue())
             self.assertIn("actual=[]", output.getvalue())
 
     def test_default_manage_changes_config_and_reports_not_preserved_then_is_idempotent(self):
@@ -242,18 +242,18 @@ class CliJourneyTests(unittest.TestCase):
                 output = io.StringIO()
                 with redirect_stdout(output):
                     code = main(
-                        ["--json", "install", "deepwiki"],
+                        ["--json", "install", "gitmcp"],
                         environ={"HOME": str(root), "PATH": ""},
                         platform_facts={"system": "Linux", "distribution": "Ubuntu", "version": "24.04", "machine": "x86_64"},
                         runner=runner,
                         connectivity_probe=lambda: True,
-                        mcp_transport=HealthyDeepwikiTransport(),
+                        mcp_transport=HealthyGitMCPTransport(),
                     )
                 self.assertEqual(0, code)
                 payloads.append(json.loads(output.getvalue()))
             self.assertFalse(payloads[0]["summary"]["config_preserved"])
             self.assertTrue(payloads[1]["summary"]["config_preserved"])
-            self.assertEqual(1, config.read_text(encoding="utf-8").count("[mcp_servers.deepwiki]"))
+            self.assertEqual(1, config.read_text(encoding="utf-8").count("[mcp_servers.gitmcp]"))
 
     def test_failed_prompted_mcp_rolls_back_config_and_does_not_store_secret(self):
         secret = "unique-secret-never-print"
@@ -343,7 +343,7 @@ class CliJourneyTests(unittest.TestCase):
             with patch("codex_tool_installer.cli.MaskedPrompt", return_value=Prompt(secret)):
                 with redirect_stdout(output):
                     code = main(
-                        ["--json", "install", "deepwiki", "github"],
+                        ["--json", "install", "gitmcp", "github"],
                         environ={"HOME": str(root), "PATH": ""},
                         platform_facts={"system": "Linux", "distribution": "Ubuntu", "version": "24.04", "machine": "x86_64"},
                         runner=ConfiguredRunner(), connectivity_probe=lambda: True,
@@ -351,7 +351,7 @@ class CliJourneyTests(unittest.TestCase):
                     )
             current = config.read_text(encoding="utf-8")
             self.assertEqual(1, code)
-            self.assertIn("[mcp_servers.deepwiki]", current)
+            self.assertIn("[mcp_servers.gitmcp]", current)
             self.assertNotIn("[mcp_servers.github]", current)
             self.assertNotIn(secret, output.getvalue())
 
@@ -663,7 +663,7 @@ class CliJourneyTests(unittest.TestCase):
             root = Path(directory)
             config = root / ".codex" / "config.toml"
             config.parent.mkdir()
-            config.write_text('[mcp_servers.deepwiki]\nurl = "https://mcp.deepwiki.com/mcp"\n', encoding="utf-8")
+            config.write_text('[mcp_servers.gitmcp]\nurl = "https://gitmcp.io/docs"\n', encoding="utf-8")
             output = io.StringIO()
             with redirect_stdout(output):
                 code = main(
@@ -671,9 +671,9 @@ class CliJourneyTests(unittest.TestCase):
                     platform_facts={"system": "Darwin", "machine": "arm64"}, runner=ConfiguredRunner(),
                     connectivity_probe=lambda: True, mcp_transport=BrokenTransport(),
                 )
-            deepwiki = next(tool for tool in json.loads(output.getvalue())["tools"] if tool["name"] == "deepwiki")
+            gitmcp = next(tool for tool in json.loads(output.getvalue())["tools"] if tool["name"] == "gitmcp")
             self.assertEqual(1, code)
-            self.assertEqual("BROKEN", deepwiki["status"])
+            self.assertEqual("BROKEN", gitmcp["status"])
 
 
 if __name__ == "__main__":

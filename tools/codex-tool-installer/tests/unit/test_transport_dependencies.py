@@ -35,24 +35,24 @@ class TransportDependencyTests(unittest.TestCase):
 
     def test_http_transport_parses_sse_and_rejects_rpc_error(self):
         success = lambda *_args, **_kwargs: Response(b'event: message\ndata: {"result":{"content":[{"type":"text","text":"ok"}]}}\n')
-        transport = HttpMcpTransport(success); transport.sessions["deepwiki"] = "session"
-        self.assertTrue(transport.request("deepwiki", "tools/list", {}, {})["content"])
+        transport = HttpMcpTransport(success); transport.sessions["gitmcp"] = "session"
+        self.assertTrue(transport.request("gitmcp", "tools/list", {}, {})["content"])
         failure = lambda *_args, **_kwargs: Response(b'{"error":{"code":-1}}')
-        broken = HttpMcpTransport(failure); broken.sessions["deepwiki"] = "session"
+        broken = HttpMcpTransport(failure); broken.sessions["gitmcp"] = "session"
         with self.assertRaises(RuntimeError):
-            broken.request("deepwiki", "tools/list", {}, {})
+            broken.request("gitmcp", "tools/list", {}, {})
 
     def test_transport_rejects_non_https_endpoint(self):
         from codex_tool_installer.manifest import TOOL_MANIFEST
-        original = TOOL_MANIFEST["deepwiki"].mcp["url"]
-        TOOL_MANIFEST["deepwiki"].mcp["url"] = "http://insecure.invalid"
+        original = TOOL_MANIFEST["gitmcp"].mcp["url"]
+        TOOL_MANIFEST["gitmcp"].mcp["url"] = "http://insecure.invalid"
         transport = HttpMcpTransport(lambda *_args, **_kwargs: self.fail("must not connect"))
-        transport.sessions["deepwiki"] = "session"
+        transport.sessions["gitmcp"] = "session"
         try:
             with self.assertRaises(RuntimeError):
-                transport.request("deepwiki", "tools/list", {}, {})
+                transport.request("gitmcp", "tools/list", {}, {})
         finally:
-            TOOL_MANIFEST["deepwiki"].mcp["url"] = original
+            TOOL_MANIFEST["gitmcp"].mcp["url"] = original
 
 
 if __name__ == "__main__": unittest.main()

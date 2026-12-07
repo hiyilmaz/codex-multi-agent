@@ -40,3 +40,5 @@ build/
 docs/
 /tests/*
 !/tests/test_cline_variant.py
+!/tests/test_deepseek_variant.py
+!/tests/test_public_repo_routing.py
