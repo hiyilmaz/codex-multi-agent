@@ -583,7 +583,8 @@ class WorkingInstructionsTests(unittest.TestCase):
         for path in files:
             self.check_contract(path, (
                 "simplest reliable approach", "Before asking about existing behavior",
-                "resumes only the next authorized step", "unresolved design or phase",
+                "resumes the next authorized step", "scope, authority, and conditions remain unchanged",
+                "Continue authorized independent steps while a decision is pending",
                 "decision records, session handoffs", "data integrity, isolation",
             ))
 

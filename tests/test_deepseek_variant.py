@@ -103,24 +103,37 @@ class DeepSeekVariantTests(unittest.TestCase):
         activation = runpy.run_path(str(ROOT / "bin/deepseek-native-activate"))
         template = ROOT / "variants/deepseek/home/AGENTS.md"
         current = activation["render_policy"](template, self.target)
-        # Remove only the release delta to reconstruct the prior managed policy.
-        start = current.find(b"## Native specialist calls")
-        end = current.index(b"Workspace declarations")
-        prior = current[:start] + current[end:] if start >= 0 else current
-        self.target.mkdir()
-        policy = self.target / "AGENTS.md"
-        policy.write_bytes(prior + b"local edit")
-        self.assertNotEqual(self.install().returncode, 0)
-        self.assertEqual(policy.read_bytes(), prior + b"local edit")
-        policy.write_bytes(prior)
-        result = self.install()
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertNotEqual(policy.read_bytes(), prior)
-        self.assertEqual(policy.read_bytes(), current)
-        backups = list(self.target.glob("AGENTS.md.cma-previous-*"))
-        self.assertEqual([f.read_bytes() for f in backups], [prior])
-        self.assertEqual(self.install().returncode, 0)
-        self.assertEqual(list(self.target.glob("AGENTS.md.cma-previous-*")), backups)
+        legacy = (ROOT / "variants/deepseek/migrations/AGENTS.v1.md").read_bytes()
+        prior = current
+        for start, end in (
+            (b"### Scope Lock", b"### Truthful Success Reporting"),
+            (b"### Approval And Safety", b"### Execution Integrity"),
+        ):
+            prior = (
+                prior[:prior.index(start)]
+                + legacy[legacy.index(start):legacy.index(end)]
+                + prior[prior.index(end):]
+            )
+        start = prior.index(b"## Native specialist calls")
+        end = prior.index(b"Workspace declarations")
+        earlier = prior[:start] + prior[end:]
+        for version, old in (("first action", earlier), ("specialist routing", prior)):
+            with self.subTest(version=version), tempfile.TemporaryDirectory(dir=self.home) as directory:
+                runtime = Path(directory)
+                target = ("--runtime-home", str(runtime))
+                policy = runtime / "AGENTS.md"
+                old = old.replace(os.fsencode(self.target), os.fsencode(runtime))
+                policy.write_bytes(old + b"local edit")
+                self.assertNotEqual(self.install(*target).returncode, 0)
+                self.assertEqual(policy.read_bytes(), old + b"local edit")
+                policy.write_bytes(old)
+                result = self.install(*target)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(policy.read_bytes(), activation["render_policy"](template, runtime))
+                backups = list(runtime.glob("AGENTS.md.cma-previous-*"))
+                self.assertEqual([file.read_bytes() for file in backups], [old])
+                self.assertEqual(self.install(*target).returncode, 0)
+                self.assertEqual(list(runtime.glob("AGENTS.md.cma-previous-*")), backups)
 
     def test_gitmcp_policy_and_optional_connection_overlay(self):
         self.assertEqual(self.install().returncode, 0)

@@ -22,6 +22,8 @@
 
 ## 2026-12-07
 
+- [DOCS] EXP-20261207-003 made existing task authority the basis for continuation across CMA variants. Group genuine approval decisions, continue independent work, and retain project and tool approval boundaries.
+
 - Made GitMCP the sole public GitHub repository research provider across all six CMA variants. Retired DeepWiki from active routing, native activation, and managed local registrations. Report the evidence gap when GitMCP is unavailable or insufficient.
 
 - Verified blind GitMCP selection and a single DeepWiki fallback in OpenCode. Added bounded direct-provider Cline tests using per-call terminal approval.

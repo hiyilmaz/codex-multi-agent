@@ -34,14 +34,22 @@ non-trivial tasks.
 
 ## Decision Precedence
 
+Before returning `ask-approval`, identify an actual missing authorization.
+Previously authorized work proceeds in scope. An approved plan that names the
+chain satisfies the orchestration approval when tool policy permits it. If an
+authorized task needs no chain, use `skip` for orchestration and continue it in
+the main agent. Use the approval format only for the blocked decision, and
+continue independent authorized steps.
+
 Apply the first matching rule:
 
 1. Explicit orchestration request: `run-chain`, subject to higher-priority tool
    approval policy.
 2. Configured `run-chain` for non-trivial work: run or ask according to tool
    approval policy.
-3. Non-trivial or risk-triggering work in `ask-approval` mode: `ask-approval`.
-4. Only a task that is both simple and read-only or answer-only: `skip`.
+3. If required orchestration approval is missing in `ask-approval` mode: `ask-approval`.
+4. For authorized main-agent work without a required chain, or a task that is
+   both simple and read-only or answer-only: `skip`.
 
 Read-only does not override explicit orchestration, non-triviality, security,
 runtime, database, API, test, or cross-module risk triggers.
@@ -55,9 +63,8 @@ Return `skip` when:
 
 Return `ask-approval` when:
 
-- The task is non-trivial and the configured mode is `ask-approval`.
-- The task likely affects more than 3 files, architecture, security, database
-  behavior, API contracts, runtime setup, tests, or cross-module behavior.
+- A required orchestration approval is missing in `ask-approval` mode.
+- An action requires separate user approval under Core CMA, project or tool policy.
 - The configured mode is unclear and starting subagents would require explicit
   user approval.
 
@@ -67,9 +74,10 @@ Return `run-chain` when:
   agent work, or the named chain.
 - The configured mode is `run-chain`, the task is non-trivial, and active tool
   policy permits orchestration without a separate user approval.
+- An already approved plan covers the required chain and tool policy permits it.
 
-If active tool policy requires explicit user approval before subagents are
-spawned, return `ask-approval` even when the configured mode is `run-chain`.
+If required tool approval for spawning subagents is still missing, return
+`ask-approval` even when the configured mode is `run-chain`.
 
 ## Mandatory Chain
 

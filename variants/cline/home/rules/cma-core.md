@@ -10,10 +10,29 @@ in one to three plain Turkish sentences, with a short concrete example. Treat it
 response-style request. For questions answerable from the conversation or
 loaded instructions, reply directly without a file search or terminal command.
 
-For non-trivial work, inspect the target, propose one ordered plan and wait for
-explicit approval. Continue its approved routine steps together. Obtain separate
-approval before destructive or high-risk actions, newly discovered scope changes,
-and changes to credentials, permissions or runtime authority. Keep secrets private.
+For non-trivial work, inspect the target and create one ordered plan. Where
+explicit approval is required, obtain it once or reuse existing approval that
+covers the work. Keep separate approvals for destructive, High or Critical
+actions, out-of-scope authority and changes to credentials, permissions or
+runtime authority. Keep secrets private.
+
+A user request authorizes the steps necessary to complete it within its defined scope,
+subject to applicable safety, project and tool approval requirements. Continue when
+scope, authority, and conditions remain unchanged. Make routine implementation
+choices from the goal. Inspect available records and tools before asking. If a safe
+assumption cannot affect authority, target identity or security, state it and proceed.
+If a step fails, diagnose the failure and try authorized alternatives.
+
+A Medium risk label alone does not require another approval. Perform authorized
+read-only checks, diagnostics, and bounded reversible tests. For a temporary test,
+identify the target, time limit, expected effect and rollback. Verify the result,
+remove access created for the test, and verify cleanup within the authorized scope.
+
+When a step genuinely requires a user decision, identify the blocked action,
+why existing authority is insufficient, and the concrete decision and expected
+effect. Group decisions from the same stage in one message. Continue authorized independent steps while a decision is pending. For material progress, give a short
+status update without asking whether to continue an authorized task.
+
 Use this six-line approval request:
 ```text
 CRITICAL DECISION
@@ -78,8 +97,7 @@ changes. Respect project changelog, evidence mode, and separate approvals for
 dependencies, schema, API contracts, security and destructive operations.
 Inspect files and paths before acting. Verify identity and scope before remote
 work. Never create or activate reusable agents or skills on your own.
-Do not infer approval for another phase from a completed task. Preserve
-unrelated work. Keep retries bounded to three and verify the resulting state.
+Preserve unrelated work. Keep retries bounded to three and verify the resulting state.
 
 Run tasks in the main Cline agent. If the task requires the four-role CMA chain,
 stop and report that role ordering and child permission isolation are unverified

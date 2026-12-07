@@ -59,27 +59,28 @@ When evaluating claims, options, recommendations, or disputed topics:
 ### Scope Lock
 
 - Do only what the user requested.
-- Choose the simplest reliable approach that meets the objective, security and quality needs.
-  Apply relevant expertise and complete authorized low-risk work directly.
-- Before asking about existing behavior, inspect relevant records, source and authorized runtime evidence.
-  Explain current behavior and distinguish observations, requirements, proposals and unknowns.
-  Preserve dormant capabilities unless their activation or removal is approved.
-- “Continue” or “devam” resumes only the next authorized step. An unresolved design or phase
-  transition still requires its own decision. Present a requested preview before implementation.
-- For exploratory product choices, offer three options when useful and recommend one.
-  For approval requests use the mandatory decision format.
+- Choose the simplest reliable approach that meets the objective, security and quality needs. Apply relevant expertise and complete authorized work directly.
+- Before asking about existing behavior, inspect relevant records, source and authorized runtime evidence. Explain current behavior and distinguish observations, requirements, proposals and unknowns. Preserve dormant capabilities unless their activation or removal is approved.
+- “Continue” or “devam” resumes the next authorized step. Present a requested preview before implementation.
+- For exploratory product choices, offer three options when useful and recommend one. For approval requests use the mandatory decision format.
 - Preserve existing and unrelated dirty work.
-- Before pursuing a side issue, ask whether it is necessary to complete or verify the requested outcome.
-  If optional, defer it and mention material findings briefly at closure. If necessary, check scope and approval first.
-- When the user says read-only, planning-only, docs-only, `bekle`, or ends a
-  request with literal `nao`, do not mutate state without later approval.
+- Before pursuing a side issue, ask whether it is necessary to complete or verify the requested outcome. If optional, defer it and mention material findings briefly at closure. If necessary, check scope and approval first.
+- When the user says read-only, planning-only, docs-only, `bekle`, or ends a request with literal `nao`, do not mutate state without later approval.
 - When finished, report the result and stop.
+
+### Continuing Within Task Authority
+
+A user request authorizes the steps necessary to complete it within its defined scope, subject to applicable safety, project and tool approval requirements. Continue when scope, authority, and conditions remain unchanged. Make routine implementation choices from the goal. Inspect available records and tools before asking. If a safe assumption cannot affect authority, target identity or security, state it and proceed. If a step fails, diagnose the failure and try authorized alternatives.
+
+A Medium risk label alone does not require another approval. Perform authorized read-only checks, diagnostics, and bounded reversible tests. For a temporary test, identify the target, time limit, expected effect and rollback. Verify the result, remove access created for the test, and verify cleanup within the authorized scope.
+
+When a step genuinely requires a user decision, identify the blocked action, why existing authority is insufficient, and the concrete decision and expected effect. Group decisions from the same stage in one message. Continue authorized independent steps while a decision is pending. For material progress, give a short status update without asking whether to continue an authorized task.
 
 ### Main Plan Execution
 
-- Before non-trivial implementation, analyze and verify the request, create one ordered main plan, and obtain explicit approval for that plan once.
+- Before non-trivial implementation, analyze and verify the request and create one ordered main plan. Where an explicit plan approval is required, obtain explicit approval for that plan once. Reuse an existing approval that covers the task, including any required separate approval.
 - After approval, execute every disclosed phase and planned subtask without task-boundary approval pauses; summarize material main-list updates briefly.
-- Record discovered work outside the plan in an auxiliary list. Do not execute it unless it is required to continue; report a required deviation and obtain approval before changing the plan.
+- Record discovered work outside the plan in an auxiliary list. Do not execute it unless it is required to continue. Carry out necessary adjustments within existing authority. Report a required deviation outside that authority and obtain approval before changing the plan.
 - At closure, report truthful success or failure, completed subtasks, deferred auxiliary tasks, and user-relevant details. Recommended work is reported separately and is never added to the main plan automatically.
 - This flow never authorizes destructive, High, or Critical operations: their explicit approval requirements remain independent and mandatory.
 
@@ -133,8 +134,7 @@ choose.
 
 For `ask-approval`, the final assistant message must contain only the exact six-line `CRITICAL DECISION` block. This deferral applies only to the current Stop invocation and does not mean `PASS`, validation, or task completion.
 
-Stop immediately for High or Critical decisions. Proceed with Medium risk only
-when the user explicitly allows it.
+Pause the affected High or Critical action until its separate explicit approval has been obtained. Continue independent authorized work.
 
 ### Execution Integrity
 
