@@ -22,6 +22,8 @@
 
 ## 2026-12-07
 
+- [INFRA] Verified the local CMA rollout across 39 managed projects. Updated managed prompts or template state in 18, preserved five legacy instruction formats, and confirmed every project had no remaining managed changes in its applicable preview mode.
+
 - [DOCS] EXP-20261207-003 made existing task authority the basis for continuation across CMA variants. Group genuine approval decisions, continue independent work, and retain project and tool approval boundaries.
 
 - Made GitMCP the sole public GitHub repository research provider across all six CMA variants. Retired DeepWiki from active routing, native activation, and managed local registrations. Report the evidence gap when GitMCP is unavailable or insufficient.
