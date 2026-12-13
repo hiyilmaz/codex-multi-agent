@@ -74,7 +74,6 @@
         "graphify",
         "serena",
         "ast-grep",
-        "deepwiki",
         "github",
         "opengrep",
         "osv-scanner",
@@ -82,7 +81,8 @@
         "context7"
       ],
       "excluded_skill_ids": [
-        "cplt"
+        "cplt",
+        "deepwiki"
       ],
       "required_evals": [
         "explicit-positive",
@@ -96,7 +96,7 @@
     "disabled_core_ids": [],
     "config_entries": [
       "mcp_servers.serena.enabled=true",
-      "mcp_servers.deepwiki.enabled=true",
+      "mcp_servers.gitmcp.enabled=true",
       "mcp_servers.github.enabled=true",
       "mcp_servers.context7.enabled=true",
       "mcp_servers.context7.required=true"

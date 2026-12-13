@@ -1,57 +1,46 @@
 #!/usr/bin/env python3
 """Install the Cline CMA rule after preflighting all destinations."""
 
-import fcntl
-import os
 from pathlib import Path
 import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-# Reuse the existing descriptor-based, create-only publication and rollback.
-io = runpy.run_path(str(ROOT / "bin/grok-native-activate"), run_name="cma_publish")
-
-
-def activate(home):
-    runtime = io["normalize_path"](home)
-    if ".." in runtime.parts:
-        raise ValueError("parent traversal in runtime home")
-    io["validate_path"](runtime, directory=True)
-    # Two installers can discover the same missing home at the same instant.
-    # Create one component at a time and reopen concurrently created components
-    # through the descriptor-based directory walker.
-    missing = []
-    current = runtime
-    while not current.exists():
-        missing.append(current)
-        current = current.parent
-    for directory in reversed(missing):
-        parent, _ = io["open_directory"](directory.parent, create=False)
-        try:
-            try:
-                os.mkdir(directory.name, 0o700, dir_fd=parent)
-            except FileExistsError:
-                pass
-        finally:
-            os.close(parent)
-    directory_fd, _ = io["open_directory"](runtime, create=False)
-    try:
-        fcntl.flock(directory_fd, fcntl.LOCK_EX)
-        install_assets(runtime)
-    finally:
-        os.close(directory_fd)
+publisher = runpy.run_path(str(ROOT / "bin/cma-native-publish.py"))
+io = publisher["io"]
 
 
 def install_assets(runtime):
     source = ROOT / "variants/cline/home"
     rule = Path("rules/cma-core.md")
     files = {}
-    for name in ("TDD", "SECURITY", "RECORDS"):
+    common = ROOT / "variants/codex/home"
+    modules = ("DOCS_RESEARCH", "FRONTEND", "MEMORY_ROUTING", "ORCHESTRATION",
+               "RECORDS", "REMOTE_ADMIN", "REPO_TOOLS", "SECURITY", "TDD")
+    for name in modules:
         relative = Path(f"registry/modules/CMA_{name}.md")
-        files[runtime / relative] = (ROOT / "variants/codex/home" / relative).read_bytes()
-    skill = Path("skills/tdd-workflow/SKILL.md")
-    if not (Path.home() / ".agents" / skill).is_file():
-        files[runtime / skill] = (ROOT / "variants/codex/home" / skill).read_bytes()
+        origin = source if name in {"ORCHESTRATION", "MEMORY_ROUTING"} else common
+        files[runtime / relative] = (origin / relative).read_bytes()
+
+    for name in ("tdd-workflow", "hypothesis-workflow", "record-archive", "orchestration-gate"):
+        relative = Path("skills") / name
+        shared = Path.home() / ".agents" / relative
+        assets = ["SKILL.md"]
+        if name == "record-archive":
+            assets.append("scripts/record_archive.py")
+        origin = source if name == "orchestration-gate" else common
+        shared_entry = shared / "SKILL.md"
+        reuse_shared = shared_entry.exists() or shared_entry.is_symlink()
+        for asset in assets:
+            content = (origin / relative / asset).read_bytes()
+            if reuse_shared:
+                candidate = shared / asset
+                io["validate_path"](candidate)
+                if (not candidate.is_file() or candidate.stat().st_size != len(content)
+                        or io["read_regular"](candidate, "shared skill")[1] != content):
+                    raise ValueError(f"unverified shared skill dependency: {candidate}")
+            else:
+                files[runtime / relative / asset] = content
     files[runtime / rule] = (source / rule).read_bytes().replace(
         b"~/.cline/registry/modules/", str(runtime / "registry/modules").encode() + b"/"
     )
@@ -74,6 +63,6 @@ def install_assets(runtime):
 
 if __name__ == "__main__":
     try:
-        activate(Path(sys.argv[1]))
+        publisher["activate"](Path(sys.argv[1]), install_assets)
     except (OSError, ValueError) as error:
         sys.exit(f"FAILED: {error}")

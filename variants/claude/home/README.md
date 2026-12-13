@@ -56,3 +56,11 @@ Excluded:
 - existing settings, credentials, sessions, native Claude installation, and
   SDK dependency; native activation changes only the backed-up instruction
   bridge and missing CMA-owned files
+
+
+## Public repository research
+
+Add the public source connection in user scope with
+`claude mcp add --transport http --scope user gitmcp https://gitmcp.io/docs`.
+Check the connection with `claude mcp list`.
+GitMCP is the only public upstream repository research provider in CMA. Report any missing evidence at the end of the turn.

@@ -25,7 +25,7 @@ to skip orchestration, ask for approval, or run the chain.
 Mode behavior:
 
 - `skip`: skip orchestration unless the user explicitly requests it.
-- `ask-approval`: ask before starting the chain for non-trivial work.
+- `ask-approval`: request the chain decision only when required approval is missing. Reuse applicable approval and continue authorized independent steps.
 - `run-chain`: run the chain for non-trivial work when project configuration or
   user wording explicitly authorizes orchestration and active tool policy
   permits it. If tool policy requires explicit user approval, ask first.

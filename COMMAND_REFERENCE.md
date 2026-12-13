@@ -331,13 +331,14 @@ git diff --stat
 
 ## Main Plan Execution
 
-Approve a disclosed main plan once; CMA then executes its planned phases
-continuously. Auxiliary discoveries and recommendations are reported without
+CMA proceeds while scope, authority, and conditions remain unchanged. If
+the disclosed plan requires explicit approval, CMA obtains it once and
+continues its authorized phases without repeat approval. Auxiliary discoveries and recommendations are reported without
 expanding the plan. The approval covers disclosed non-destructive Low/Medium
 work and planned orchestration. Destructive and High/Critical operations still
 require separate approval.
 Work discovered outside the approved plan stays on an auxiliary list and is
-not executed unless it is required to continue. A required deviation is
+not executed unless it is required to continue. A required deviation outside existing authority is
 reported and approved before the plan changes. Recommended work is reported
 separately and is never added to the main plan automatically.
 

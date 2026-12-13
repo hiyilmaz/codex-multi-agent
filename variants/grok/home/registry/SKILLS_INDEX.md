@@ -18,7 +18,6 @@ runtime surface.
 | betterleaks | `~/.grok/skills/betterleaks/SKILL.md` | Approved core skill projection; requires its documented tool. | active |
 | context7 | `~/.grok/skills/context7/SKILL.md` | Approved core skill projection; requires its documented tool. | active |
 | cplt | `~/.grok/skills/cplt/SKILL.md` | Approved core skill projection; requires its documented tool. | active |
-| deepwiki | `~/.grok/skills/deepwiki/SKILL.md` | Approved core skill projection; requires its documented tool. | active |
 | github | `~/.grok/skills/github/SKILL.md` | Approved core skill projection; requires its documented tool. | active |
 | graphify | `~/.grok/skills/graphify/SKILL.md` | Approved core skill projection; requires its documented tool. | active |
 | opengrep | `~/.grok/skills/opengrep/SKILL.md` | Approved core skill projection; requires its documented tool. | active |

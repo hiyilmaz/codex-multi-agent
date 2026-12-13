@@ -198,7 +198,7 @@ class CodexCoreSkillProfileTests(unittest.TestCase):
         self.assertEqual(
             set(activation["implicit_invocation"]["opted_in_skill_ids"]),
             {
-                "graphify", "serena", "ast-grep", "deepwiki", "github",
+                "graphify", "serena", "ast-grep", "github",
                 "opengrep", "osv-scanner", "betterleaks", "context7",
             },
         )
@@ -206,7 +206,7 @@ class CodexCoreSkillProfileTests(unittest.TestCase):
         self.assertEqual(activation["disabled_core_ids"], [])
         self.assertEqual(
             activation["config_entries"],
-            ["mcp_servers.serena.enabled=true", "mcp_servers.deepwiki.enabled=true",
+            ["mcp_servers.serena.enabled=true", "mcp_servers.gitmcp.enabled=true",
              "mcp_servers.github.enabled=true", "mcp_servers.context7.enabled=true",
              "mcp_servers.context7.required=true"],
         )

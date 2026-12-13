@@ -31,9 +31,9 @@ TOOL_MANIFEST = {
     "osv-scanner": _cli("osv-scanner", "osv-scanner", ("go", "install", "github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.5.0"), ("go", "install", "github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.5.0"), ("go",)),
     "betterleaks": _cli("betterleaks", "betterleaks", ("go", "install", "github.com/betterleaks/betterleaks@v1.7.4"), ("go", "install", "github.com/betterleaks/betterleaks@v1.7.4"), ("go",)),
     "cplt": _cli("cplt", "cplt", ("brew", "install", "navikt/tap/cplt"), ("internal-github-release", "navikt/cplt", "cplt")),
-    "deepwiki": ToolDefinition(
-        "deepwiki", "mcp", None, ALL_PLATFORMS, (("codex", "mcp", "get", "deepwiki"),),
-        mcp={"url": "https://mcp.deepwiki.com/mcp", "expected_tools": ("ask_wiki_question", "read_wiki_contents", "read_wiki_structure"), "functional_calls": (("read_wiki_structure", {"repoName": "openai/codex"}),)},
+    "gitmcp": ToolDefinition(
+        "gitmcp", "mcp", None, ALL_PLATFORMS, (("codex", "mcp", "get", "gitmcp"),),
+        mcp={"url": "https://gitmcp.io/docs", "expected_tools": ("fetch_generic_documentation", "fetch_generic_url_content", "search_generic_code"), "functional_calls": (("search_generic_code", {"owner": "pallets", "repo": "click", "query": "resolve_command"}),)},
     ),
     "github": ToolDefinition(
         "github", "mcp", None, ALL_PLATFORMS, (("codex", "mcp", "get", "github"),),

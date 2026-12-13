@@ -13,7 +13,7 @@ class Client:
 
 
 class McpTests(unittest.TestCase):
-    deepwiki_tools = ("ask_wiki_question", "read_wiki_contents", "read_wiki_structure")
+    gitmcp_tools = ("fetch_generic_documentation", "fetch_generic_url_content", "search_generic_code")
 
     def test_credentials_and_codex_visibility_are_required(self):
         self.assertEqual(Status.AUTH_REQUIRED, verify_mcp(TOOL_MANIFEST["github"], Client(), False).status)
@@ -26,25 +26,25 @@ class McpTests(unittest.TestCase):
         context = Client(tools=("resolve-library-id", "query-docs"), succeeds=False)
         self.assertEqual(Status.BROKEN, verify_mcp(TOOL_MANIFEST["context7"], context).status)
 
-    def test_deepwiki_renames_are_reported_without_false_pass(self):
-        client = Client(tools=("ask_question", *self.deepwiki_tools[1:]))
-        state = verify_mcp(TOOL_MANIFEST["deepwiki"], client)
+    def test_gitmcp_renames_are_reported_without_false_pass(self):
+        client = Client(tools=("fetch_documentation", *self.gitmcp_tools[1:]))
+        state = verify_mcp(TOOL_MANIFEST["gitmcp"], client)
         self.assertEqual(Status.BROKEN, state.status)
-        self.assertIn("missing=ask_wiki_question", state.detail)
-        self.assertIn('expected=["ask_wiki_question", "read_wiki_contents", "read_wiki_structure"]', state.detail)
-        self.assertIn('actual=["ask_question", "read_wiki_contents", "read_wiki_structure"]', state.detail)
+        self.assertIn("missing=fetch_generic_documentation", state.detail)
+        self.assertIn('expected=["fetch_generic_documentation", "fetch_generic_url_content", "search_generic_code"]', state.detail)
+        self.assertIn('actual=["fetch_documentation", "fetch_generic_url_content", "search_generic_code"]', state.detail)
         self.assertEqual("HEALTHY", state.checks["mcp_connection"].status)
         self.assertEqual("BROKEN", state.checks["mcp_tool_names"].status)
         self.assertEqual("NOT_CHECKED", state.checks["mcp_call"].status)
         self.assertEqual([], client.calls)
 
-    def test_deepwiki_connection_failure_identifies_the_list_stage(self):
+    def test_gitmcp_connection_failure_identifies_the_list_stage(self):
         class DisconnectedClient(Client):
             def tools(self, name):
                 raise TimeoutError("private transport detail")
 
         client = DisconnectedClient()
-        state = verify_mcp(TOOL_MANIFEST["deepwiki"], client)
+        state = verify_mcp(TOOL_MANIFEST["gitmcp"], client)
         self.assertEqual(Status.BROKEN, state.status)
         self.assertIn("connection or tools/list failed: TimeoutError", state.detail)
         self.assertNotIn("private transport detail", state.detail)
@@ -53,16 +53,16 @@ class McpTests(unittest.TestCase):
         self.assertEqual("NOT_CHECKED", state.checks["mcp_tool_names"].status)
         self.assertEqual([], client.calls)
 
-    def test_deepwiki_requires_a_successful_read_only_call(self):
+    def test_gitmcp_requires_a_successful_read_only_call(self):
         for succeeds, status in ((True, Status.HEALTHY), (False, Status.BROKEN)):
             with self.subTest(succeeds=succeeds):
-                client = Client(tools=self.deepwiki_tools, succeeds=succeeds)
-                state = verify_mcp(TOOL_MANIFEST["deepwiki"], client)
+                client = Client(tools=self.gitmcp_tools, succeeds=succeeds)
+                state = verify_mcp(TOOL_MANIFEST["gitmcp"], client)
                 self.assertEqual(status, state.status)
                 self.assertEqual(status.value, state.checks["mcp_call"].status)
-                self.assertEqual([("deepwiki", "read_wiki_structure", {"repoName": "openai/codex"})], client.calls)
+                self.assertEqual([("gitmcp", "search_generic_code", {"owner": "pallets", "repo": "click", "query": "resolve_command"})], client.calls)
                 if not succeeds:
-                    self.assertIn("Read-only MCP validation failed: read_wiki_structure", state.detail)
+                    self.assertIn("Read-only MCP validation failed: search_generic_code", state.detail)
 
     def test_empty_functional_result_fails_closed(self):
         class EmptyClient(Client):

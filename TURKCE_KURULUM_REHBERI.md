@@ -356,7 +356,8 @@ Geçerli değerler:
 
 ### Ana Plan Yürütme
 
-CMA doğrulanmış ana plan için başlangıçta bir kez açık kullanıcı onayı ister.
+CMA, yetki ve koşullar aynı kaldıkça kapsam içindeki adımları yürütür. Açık
+onay gerekiyorsa başlangıçta bir kez açık kullanıcı onayı alır.
 Onaydan sonra planlanmış fazları ve alt görevleri görev sınırlarında yeniden
 onay istemeden tamamlar. Ana liste güncellemeleri, yardımcı görevler, önerilen
 görevler ve nihai başarı/başarısızlık sonucu raporlanır. Destructive ve
@@ -364,8 +365,8 @@ High/Critical işlemler için ayrı açık onay zorunluluğu devam eder. İlk pl
 onayı, planda açıklanan destructive olmayan Low/Medium işleri ve planlanmış
 orkestrasyonu kapsar.
 Onaylı plan dışında bulunan işler yardımcı görev listesinde tutulur ve ana
-görevin devamı için zorunlu değilse uygulanmaz. Zorunlu bir plan sapması, plan
-değiştirilmeden önce raporlanır ve onaylanır. Önerilen görevler ayrı raporlanır
+görevin devamı için zorunlu değilse uygulanmaz. Mevcut yetkiyi aşan zorunlu
+bir sapma, plan değiştirilmeden önce raporlanır ve onaylanır. Önerilen görevler ayrı raporlanır
 ve ana görev listesine hiçbir zaman otomatik eklenmez.
 
 `orchestration-gate` skill'i bu kararın verilmesi için kullanılır.

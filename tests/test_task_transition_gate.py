@@ -1,3 +1,4 @@
+import runpy
 import os
 import subprocess
 import tempfile
@@ -17,6 +18,28 @@ POLICIES = (
 
 
 class TaskTransitionGateTests(unittest.TestCase):
+    def test_task_authority_controls_continuation_and_stopping(self) -> None:
+        policies = {relative: (REPO_ROOT / relative).read_text()
+                    for relative in (*POLICIES, "variants/cline/home/rules/cma-core.md")}
+        render = runpy.run_path(str(REPO_ROOT / "bin/deepseek-native-activate"))["render_policy"]
+        policies["DeepSeek"] = render(
+            REPO_ROOT / "variants/deepseek/home/AGENTS.md", Path("/test/dsh")
+        ).decode()
+        for relative, policy in policies.items():
+            with self.subTest(path=relative):
+                text = " ".join(policy.split())
+                for clause in (
+                    "A user request authorizes the steps necessary to complete it within its defined scope",
+                    "A Medium risk label alone does not require another approval",
+                    "diagnose the failure and try authorized alternatives",
+                    "Continue authorized independent steps while a decision is pending",
+                    "Group decisions from the same stage",
+                    "scope, authority, and conditions remain unchanged",
+                ):
+                    self.assertIn(clause, text)
+                self.assertNotIn("Proceed with Medium risk only", text)
+                self.assertNotIn("An unresolved design or phase transition still requires its own decision", text)
+
     def main_plan_section(self, text: str) -> str:
         start = text.index("### Main Plan Execution")
         end = text.find("\n### ", start + 1)
@@ -28,13 +51,13 @@ class TaskTransitionGateTests(unittest.TestCase):
             "### Main Plan Execution",
             "Before non-trivial implementation, analyze and verify the request",
             "create one ordered main plan",
-            "obtain explicit approval for that plan once",
+            "Where an explicit plan approval is required, obtain explicit approval for that plan once",
             "execute every disclosed phase and planned subtask",
             "without task-boundary approval pauses",
             "summarize material main-list updates briefly",
             "auxiliary list",
             "Do not execute it unless it is required to continue",
-            "report a required deviation and obtain approval before changing the plan",
+            "Report a required deviation outside that authority and obtain approval before changing the plan",
             "report truthful success or failure",
             "completed subtasks",
             "deferred auxiliary tasks",
@@ -67,7 +90,7 @@ class TaskTransitionGateTests(unittest.TestCase):
             "planned orchestration",
             "Work discovered outside the approved plan stays on an auxiliary list",
             "not executed unless it is required to continue",
-            "A required deviation is reported and approved before the plan changes",
+            "A required deviation outside existing authority is reported and approved before the plan changes",
             "Recommended work is reported separately",
             "never added to the main plan automatically",
             "Destructive and High/Critical",
@@ -200,7 +223,7 @@ class TaskTransitionGateTests(unittest.TestCase):
                 section = " ".join(text[start:end].split())
                 self.assert_english_guide_contract(section)
                 for marker in (
-                    "A required deviation is reported and approved before the plan changes",
+                    "A required deviation outside existing authority is reported and approved before the plan changes",
                     "never added to the main plan automatically",
                 ):
                     mutated = section.replace(marker, "", 1)
@@ -217,7 +240,7 @@ class TaskTransitionGateTests(unittest.TestCase):
         turkish = " ".join(turkish[start:end].split())
         for marker in (
             "Ana Plan Yürütme",
-            "başlangıçta bir kez açık kullanıcı onayı",
+            "onay gerekiyorsa başlangıçta bir kez açık kullanıcı onayı",
             "yeniden onay istemeden",
             "Destructive",
             "ayrı açık onay zorunluluğu",

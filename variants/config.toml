@@ -51,3 +51,11 @@ home = "variants/cline/home"
 default_home = "~/.cline"
 policy_file = "rules/cma-core.md"
 agent_format = "markdown"
+
+[[variants]]
+id = "deepseek"
+name = "DeepSeek Harness"
+home = "variants/deepseek/home"
+default_home = "~/.dsh"
+policy_file = "AGENTS.md"
+agent_format = "markdown"

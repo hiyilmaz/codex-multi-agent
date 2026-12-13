@@ -377,14 +377,15 @@ that item.
 
 ## Main Plan Execution
 
-CMA asks for approval once for a disclosed main plan, then executes every
-planned phase and subtask without task-boundary pauses. Material list updates,
+CMA proceeds while scope, authority, and conditions remain unchanged. If
+the disclosed plan requires explicit approval, CMA obtains it once and
+continues its authorized phases without repeat approval. Material list updates,
 auxiliary discoveries, recommended work, and the truthful terminal result are
 reported. The initial approval covers disclosed non-destructive Low/Medium work
 and planned orchestration. Destructive and High/Critical operations still
 require separate approval.
 Work discovered outside the approved plan stays on an auxiliary list and is
-not executed unless it is required to continue. A required deviation is
+not executed unless it is required to continue. A required deviation outside existing authority is
 reported and approved before the plan changes. Recommended work is reported
 separately and is never added to the main plan automatically.
 

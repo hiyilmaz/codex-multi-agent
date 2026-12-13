@@ -12,8 +12,9 @@ memories = true
 command = "serena"
 args = ["start-mcp-server", "--context=codex", "--project-from-cwd"]
 
-[mcp_servers.deepwiki]
-url = "https://mcp.deepwiki.com/mcp"
+[mcp_servers.gitmcp]
+url = "https://gitmcp.io/docs"
+enabled = true
 
 [mcp_servers.github]
 url = "https://api.githubcopilot.com/mcp/"

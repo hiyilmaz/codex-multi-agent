@@ -47,6 +47,43 @@ class ClineVariantTests(unittest.TestCase):
         self.assertEqual((self.runtime / "rules/personal.md").read_text(), "preserve")
         self.assertTrue(all(p.read_text() == "preserve" for p in (self.runtime / "data/settings").iterdir()))
 
+    def test_every_cma_route_resolves_in_a_custom_home(self):
+        runtime = self.home / "test workspace/.cline"
+        result = self.invoke("codex-user-install", "--runtime-home", runtime)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rule = (runtime / "rules/cma-core.md").read_text()
+        routes = {
+            "DOCS_RESEARCH": "documentation", "FRONTEND": "browser",
+            "MEMORY_ROUTING": "prior decisions", "ORCHESTRATION": "delegation",
+            "RECORDS": "changelog", "REMOTE_ADMIN": "remote service",
+            "REPO_TOOLS": "repository", "SECURITY": "permissions", "TDD": "bug",
+        }
+        modules = runtime / "registry/modules"
+        self.assertEqual({p.stem for p in modules.glob("*.md")}, {"CMA_" + name for name in routes})
+        self.assertIn(str(modules), rule)
+        for name, trigger in routes.items():
+            filename = f"CMA_{name}.md"
+            self.assertTrue(any(filename in line and trigger in line.lower() for line in rule.splitlines()))
+            content = (modules / filename).read_bytes()
+            relative = Path("registry/modules") / filename
+            override = ROOT / "variants/cline/home" / relative
+            source = override if override.exists() else ROOT / "variants/codex/home" / relative
+            self.assertEqual(content, source.read_bytes())
+            self.assertGreater(len(content), 160)
+        for skill in ("tdd-workflow", "hypothesis-workflow", "record-archive", "orchestration-gate"):
+            self.assertTrue((runtime / "skills" / skill / "SKILL.md").is_file())
+        self.assertTrue((runtime / "skills/record-archive/scripts/record_archive.py").is_file())
+
+    def test_new_module_conflict_prevents_partial_upgrade(self):
+        target = self.runtime / "registry/modules/CMA_FRONTEND.md"
+        target.parent.mkdir(parents=True)
+        target.write_text("personal")
+        result = self.invoke()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(target.read_text(), "personal")
+        self.assertFalse(self.policy.exists())
+        self.assertEqual(list(target.parent.iterdir()), [target])
+
     def test_conflict_and_symlink_fail_before_publication(self):
         self.policy.parent.mkdir(parents=True)
         self.policy.write_text("custom")
@@ -69,14 +106,26 @@ class ClineVariantTests(unittest.TestCase):
         self.assertIn("AGENTS.md", self.policy.read_text())
         self.assertIn("0 files added", self.invoke().stdout)
 
-    def test_shared_skill_is_preserved_without_a_duplicate(self):
+    def test_unverified_shared_skill_is_preserved_and_blocks_install(self):
         shared = self.home / ".agents/skills/tdd-workflow/SKILL.md"
         shared.parent.mkdir(parents=True)
         shared.write_text("user skill")
         result = self.invoke()
-        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("shared skill", result.stderr)
+        self.assertFalse(self.policy.exists())
         self.assertEqual(shared.read_text(), "user skill")
         self.assertFalse((self.runtime / "skills/tdd-workflow").exists())
+
+    def test_matching_shared_skill_is_reused_without_duplication(self):
+        relative = Path("skills/tdd-workflow/SKILL.md")
+        shared = self.home / ".agents" / relative
+        shared.parent.mkdir(parents=True)
+        shared.write_bytes((ROOT / "variants/codex/home" / relative).read_bytes())
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((self.runtime / relative).exists())
+        self.assertTrue(self.policy.exists())
 
     def test_force_and_symlinked_rule_file_are_rejected(self):
         self.assertNotEqual(self.invoke("codex-user-install", "--force").returncode, 0)

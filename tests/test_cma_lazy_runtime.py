@@ -29,7 +29,7 @@ REPOSITORY_TOOL_ROWS = (
     "| Dependency CVE or package vulnerability | OSV-Scanner, conditional |",
     "| Secret exposure | Betterleaks, conditional and redacted |",
     "| Remote repository refs, releases, PRs, issues, or advisories | GitHub, lazy and read-only |",
-    "| Public-repository conceptual knowledge | DeepWiki, lazy public-only fallback |",
+    "| Public upstream GitHub architecture or implementation | GitMCP, public repositories only |",
     "| Version-specific library or framework documentation | Context7, required and lazy |",
     "| Risky or untrusted command requiring stronger isolation | cplt, only when approved and ordinary sandbox is insufficient |",
 )
@@ -37,8 +37,17 @@ REPOSITORY_TOOL_RULES = (
     "Use local repository evidence first and stop when it is sufficient.",
     "Use only one external provider for one evidence need by default.",
     "Use the narrowest sufficient tool.", "Do not query multiple discovery tools for the same question.",
+    "Apply only the discovery steps needed to answer the question.",
     "Stop discovery when sufficient evidence exists.", "Keep MCP providers and scanners outside the default task path.",
     "Report unavailable tools; never silently widen the route.",
+)
+PUBLIC_REPOSITORY_RULE_LINES = (
+    "- For public upstream GitHub architecture or implementation, use GitMCP.",
+    "  Search narrowly and cite the commit-pinned upstream code or documentation.",
+    "  Read only the evidence needed to answer. When GitMCP is unavailable or",
+    "  insufficient, give the supported answer and state the evidence gap.",
+    "  Do not call DeepWiki, including as a fallback. Send only public repository",
+    "  identifiers and scoped public queries to GitMCP.",
 )
 REPOSITORY_TOOL_BOUNDARY_RULES = (
     "Source-check Graphify output before treating it as evidence.", "Load `CMA_SECURITY.md` in addition to this module for security scans.",
@@ -63,7 +72,9 @@ EXPECTED_REPOSITORY_TOOL_LINES = (
     "## Tool Selection", "| Need | Tool |", "|---|---|",
     *REPOSITORY_TOOL_ROWS,
     "## Rules",
-    *(f"- {rule}" for rule in REPOSITORY_TOOL_RULES),
+    *(f"- {rule}" for rule in REPOSITORY_TOOL_RULES[:2]),
+    *PUBLIC_REPOSITORY_RULE_LINES,
+    *(f"- {rule}" for rule in REPOSITORY_TOOL_RULES[2:]),
     f"- {REPOSITORY_TOOL_BOUNDARY_RULES[0]}", f"- {REPOSITORY_TOOL_BOUNDARY_RULES[1]}",
     f"- {REPOSITORY_TOOL_BOUNDARY_RULES[2]}", f"  {REPOSITORY_TOOL_BOUNDARY_RULES[3]}",
     f"- {REPOSITORY_TOOL_BOUNDARY_RULES[4]}", f"  {REPOSITORY_TOOL_BOUNDARY_RULES[5]}",
@@ -572,7 +583,8 @@ class WorkingInstructionsTests(unittest.TestCase):
         for path in files:
             self.check_contract(path, (
                 "simplest reliable approach", "Before asking about existing behavior",
-                "resumes only the next authorized step", "unresolved design or phase",
+                "resumes the next authorized step", "scope, authority, and conditions remain unchanged",
+                "Continue authorized independent steps while a decision is pending",
                 "decision records, session handoffs", "data integrity, isolation",
             ))
 

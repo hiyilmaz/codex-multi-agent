@@ -14,7 +14,8 @@ that does not use subagents.
 
 - Run `orchestration-gate` when the project declares `ORCHESTRATION_MODE`.
 - Available roles do not start agents.
-- Respect explicit user approval and higher-priority tool policy.
+- Respect explicit user approval and higher-priority tool policy. Reuse
+  applicable approvals and continue independent authorized work.
 - Once approved, preserve exactly:
   `planner -> tdd-guide -> code-reviewer -> security-reviewer`.
 - The main agent implements after TDD guidance and before review.
@@ -35,7 +36,7 @@ trigger applies.
 | Simple answer or translation | `skip` |
 | Read-only audit | `skip`; add `CMA_MEMORY_ROUTING` when prior context is material |
 | Small tested bugfix | main agent plus TDD |
-| Multi-file feature | `ask-approval` |
+| Multi-file feature | Verify required authority and orchestration. Use `ask-approval` only for missing approval. |
 | Explicit CMA request | `run-chain` after scope and tool-policy checks |
 
 For a combined request, classify every component and use the union of required

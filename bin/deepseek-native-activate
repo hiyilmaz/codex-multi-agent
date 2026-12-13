@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Install native DeepSeek instructions and skill dependencies without replacement."""
+
+from pathlib import Path
+import ctypes
+import hashlib
+import os
+import secrets
+import runpy
+import stat
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+publisher = runpy.run_path(str(ROOT / "bin/cma-native-publish.py"))
+io = publisher["io"]
+
+
+def assets(runtime):
+    native = ROOT / "variants/deepseek/home"
+    common = ROOT / "variants/codex/home"
+    files = {}
+    for module in ("DOCS_RESEARCH", "FRONTEND", "MEMORY_ROUTING", "ORCHESTRATION",
+                   "RECORDS", "REMOTE_ADMIN", "REPO_TOOLS", "SECURITY", "TDD"):
+        path = Path(f"registry/modules/CMA_{module}.md")
+        source = native if (native / path).is_file() else common
+        files[path] = (source / path).read_bytes()
+    for name in ("orchestration-gate", "tdd-workflow", "hypothesis-workflow", "record-archive",
+                 "ast-grep", "betterleaks", "context7", "cplt", "github",
+                 "graphify", "opengrep", "osv-scanner", "serena"):
+        path = Path("skills", name)
+        source = next(base for base in (native, ROOT / "core-skills", common)
+                      if (base / path / "SKILL.md").is_file())
+        files[path / "SKILL.md"] = (source / path / "SKILL.md").read_bytes()
+    overlay = Path("registry/mcp/public-repo.cordis.yml")
+    files[overlay] = (native / overlay).read_bytes()
+    script = Path("skills/record-archive/scripts/record_archive.py")
+    files[script] = (common / script).read_bytes()
+    files[Path("AGENTS.md")] = render_policy(native / "AGENTS.md", runtime)
+    return files
+
+
+def render_policy(template, runtime):
+    core = (ROOT / "GLOBAL_AGENTS_TEMPLATE.md").read_text().split("## Core Rules\n", 1)[1]
+    core = core.split("## Lazy Module Router", 1)[0].strip()
+    policy = template.read_text().replace("CMA_CORE", core)
+    return policy.replace("DSH_HOME", str(runtime)).replace(
+        "DSH_MODULES", str(runtime / "registry/modules")).encode()
+
+
+def known_policy(existing, runtime):
+    # V1 includes its original core text; future global-core edits cannot
+    # change the identity of a previously published policy.
+    legacy = ROOT / "variants/deepseek/migrations/AGENTS.v1.md"
+    prior = legacy.read_text().replace("DSH_HOME", str(runtime)).replace(
+        "DSH_MODULES", str(runtime / "registry/modules")).encode()
+    if existing == prior:
+        return True
+    # The first-action revision was also deployed. Normalize only the two
+    # generated path fields, preserving every other byte for the fingerprint.
+    reference = b"/__cma_reference_home__"
+    for prefix, suffix in ((b"The native user policy is ", b"/AGENTS.md."),
+                           (b"Resolve user modules under ", b"/registry/modules.")):
+        field = prefix + os.fsencode(runtime) + suffix
+        if existing.count(field) != 1:
+            return False
+        existing = existing.replace(field, prefix + reference + suffix, 1)
+    return hashlib.sha256(existing).hexdigest() in (
+        "486058252558b9de200d3e36893eadf6ade19221974bb5a008f116e5c80e3993",
+        "755f34e81097a583b41de304c45238c3f0352879096b4bb79db8048100b7a38b",
+        "552c99cf92443d2f6ac8490e33a03408ed135a1c5c418b589a17caf998aed138",
+        "85499eea721f1c01a50bd367a7a0800c7c6a4f0d05cd1db08ebc46b1f94e013a",
+        "96eff86c625310c8de18a64ada5c7bf3cdde46575dd8ab579d18c6d8dbc93b65",
+    )
+
+
+def exchange(parent, first, second):
+    """Swap both directory entries in one filesystem operation, retaining both inodes."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    if sys.platform == "darwin":
+        function, flag = getattr(libc, "renameatx_np", None), 2  # RENAME_SWAP
+    elif sys.platform.startswith("linux"):
+        function, flag = getattr(libc, "renameat2", None), 2  # RENAME_EXCHANGE
+    else:
+        function = None
+    if function is None:
+        raise ValueError("atomic policy exchange unavailable; existing policy preserved")
+    if function(parent, os.fsencode(first), parent, os.fsencode(second), flag):
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error))
+
+
+def migrate_policy(runtime, previous, current, relative=Path("AGENTS.md")):
+    parent, _ = io["open_directory"](runtime / relative.parent, create=False)
+    name = relative.name
+    backup = name + ".cma-previous-" + secrets.token_hex(12)
+    staged = False
+    try:
+        fd = os.open(backup, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600, dir_fd=parent)
+        staged = True
+        with os.fdopen(fd, "wb") as output:
+            output.write(current)
+            output.flush()
+            os.fsync(output.fileno())
+            new_identity = os.fstat(output.fileno())
+        exchange(parent, backup, name)
+        staged = False  # The backup now holds whatever occupied the name at the switch.
+        os.fsync(parent)
+        try:
+            displaced = os.stat(backup, dir_fd=parent, follow_symlinks=False)
+            if not stat.S_ISREG(displaced.st_mode) or io["existing_content"](parent, backup) != previous:
+                raise ValueError(f"policy changed during migration; check {runtime / relative.parent / backup}")
+        except BaseException:
+            # If an editor has already saved yet another version, leave it in
+            # place. Even a racing save during rollback survives the exchange.
+            active = os.stat(name, dir_fd=parent, follow_symlinks=False)
+            if os.path.samestat(new_identity, active):
+                exchange(parent, backup, name)
+                os.fsync(parent)
+            raise
+        print(f"Previous DeepSeek policy: {runtime / relative.parent / backup}")
+    finally:
+        try:
+            if staged:
+                os.unlink(backup, dir_fd=parent)
+        finally:
+            os.close(parent)
+
+
+def install(runtime):
+    files = assets(runtime)
+    previous = {}
+    known_assets = {
+        Path("registry/modules/CMA_REPO_TOOLS.md"): "a8e7703daeeb6de8cfcfc961d649544f154252e00620980a74e5bea1a23e0151",
+        Path("registry/mcp/public-repo.cordis.yml"): "1d03a99e9541d440be70560b17051c59ebbe9f493266ca28eb3b52439271b734",
+    }
+    for relative, content in files.items():
+        path = runtime / relative
+        io["validate_path"](path)
+        if not path.exists():
+            continue
+        existing = io["read_regular"](path, "CMA asset")[1]
+        if existing != content:
+            if ((relative == Path("AGENTS.md") and known_policy(existing, runtime))
+                    or hashlib.sha256(existing).hexdigest() == known_assets.get(relative)):
+                previous[relative] = existing
+                continue
+            raise ValueError(f"existing CMA destination differs: {path}")
+    created = []
+    try:
+        for relative, content in files.items():
+            path = runtime / relative
+            if relative in previous:
+                migrate_policy(runtime, previous[relative], content, relative)
+                continue
+            identity = io["publish_file"](path, content)
+            if identity:
+                created.append((path, content, identity))
+    except BaseException:
+        for path in io["rollback"](created):
+            print(f"Retained changed file: {path}", file=sys.stderr)
+        raise
+    print(f"DeepSeek Harness CMA profile: {runtime} ({len(created)} files added)")
+
+
+if __name__ == "__main__":
+    try:
+        publisher["activate"](Path(sys.argv[1]), install)
+    except (OSError, ValueError) as error:
+        sys.exit(f"FAILED: {error}")

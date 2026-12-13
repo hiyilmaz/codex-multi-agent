@@ -6,7 +6,7 @@ from codex_tool_installer.manifest import TOOL_MANIFEST
 class ManifestTests(unittest.TestCase):
     def test_manifest_contains_exactly_all_11_tools(self):
         expected = {
-            "rg", "graphify", "serena", "ast-grep", "deepwiki", "github",
+            "rg", "graphify", "serena", "ast-grep", "gitmcp", "github",
             "opengrep", "osv-scanner", "betterleaks", "cplt", "context7",
         }
         self.assertEqual(expected, set(TOOL_MANIFEST))

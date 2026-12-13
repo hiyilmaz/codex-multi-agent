@@ -41,3 +41,11 @@ Sources: [settings](https://docs.x.ai/build/settings),
 [rules](https://docs.x.ai/build/features/project-rules),
 [agent definitions](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-agent/README.md),
 [skills and compatibility](https://docs.x.ai/build/features/skills-plugins-marketplaces).
+
+
+## Public repository research
+
+Register the public source with
+`grok mcp add gitmcp https://gitmcp.io/docs --transport http --scope user`.
+Verify with `grok mcp list`.
+GitMCP is the only public upstream repository research provider in CMA. Report any missing evidence at the end of the turn.

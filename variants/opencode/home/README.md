@@ -29,3 +29,11 @@ Included:
 The mandatory approved chain remains exactly:
 
 `planner -> tdd-guide -> code-reviewer -> security-reviewer`
+
+
+## Public repository research
+
+OpenCode v2 accepts `opencode mcp add gitmcp --global --url https://gitmcp.io/docs`.
+Check the public source connection with `opencode mcp list` after discovery.
+The portable template is schema-neutral across versions.
+GitMCP is the only public upstream repository research provider in CMA. Report any missing evidence at the end of the turn.

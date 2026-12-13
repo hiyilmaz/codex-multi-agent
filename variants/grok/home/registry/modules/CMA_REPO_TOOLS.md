@@ -23,16 +23,23 @@ evidence. Do not load multiple discovery providers for the same question.
 | Dependency CVE or package vulnerability | OSV-Scanner, conditional |
 | Secret exposure | Betterleaks, conditional and redacted |
 | Remote repository refs, releases, PRs, issues, or advisories | GitHub, lazy and read-only |
-| Public-repository conceptual knowledge | DeepWiki, lazy public-only fallback |
+| Public upstream GitHub architecture or implementation | GitMCP, public repositories only |
 | Version-specific library or framework documentation | Context7, required and lazy |
 | Risky or untrusted command requiring stronger isolation | cplt, only when approved and ordinary sandbox is insufficient |
 
 ## Rules
-
 - Use local repository evidence first and stop when it is sufficient.
 - Use only one external provider for one evidence need by default.
+
+- For public upstream GitHub architecture or implementation, use GitMCP.
+  Search narrowly and cite the commit-pinned upstream code or documentation.
+  Read only the evidence needed to answer. When GitMCP is unavailable or
+  insufficient, give the supported answer and state the evidence gap.
+  Do not call DeepWiki, including as a fallback. Send only public repository
+  identifiers and scoped public queries to GitMCP.
 - Use the narrowest sufficient tool.
 - Do not query multiple discovery tools for the same question.
+- Apply only the discovery steps needed to answer the question.
 - Stop discovery when sufficient evidence exists.
 - Keep MCP providers and scanners outside the default task path.
 - Report unavailable tools; never silently widen the route.

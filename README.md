@@ -125,14 +125,15 @@ current evidence is independently necessary.
 
 ### Main Plan Execution
 
-CMA requests approval once for a disclosed main plan, then completes its
-planned phases without task-boundary pauses. It reports material list updates,
+CMA proceeds while scope, authority, and conditions remain unchanged. If
+the disclosed plan requires explicit approval, CMA obtains it once and
+continues its authorized phases without repeat approval. It reports material list updates,
 auxiliary discoveries, recommended work, and a truthful terminal result.
 That approval also covers disclosed non-destructive Low/Medium work and planned
 orchestration. Destructive and High/Critical operations still require separate
 approval.
 Work discovered outside the approved plan stays on an auxiliary list and is
-not executed unless it is required to continue. A required deviation is
+not executed unless it is required to continue. A required deviation outside existing authority is
 reported and approved before the plan changes. Recommended work is reported
 separately and is never added to the main plan automatically.
 
@@ -168,12 +169,10 @@ The installer rewrites installed template paths to the selected target
 `--runtime-home`.
 
 When the Codex target resolves exactly to `$HOME/.codex`, the installer then
-runs `bin/codex-native-activate`. It additively enables the ten protected core
-tools, makes Context7 required but lazy, keeps cplt explicit-only, and preserves
-an existing Graphify installation. It enables only Serena, DeepWiki, GitHub,
-and Context7 MCP entries; xcodebuildmcp remains disabled. Custom runtime homes
-and custom runtime homes remain portable. Native Claude and OpenCode activation
-projects the same ten skills into their official user skill locations.
+runs `bin/codex-native-activate`. It enables Serena, GitMCP, GitHub, and
+Context7. Context7 is required and lazy, cplt is explicit-only, and existing
+Graphify installations are preserved. Native Claude and OpenCode activation
+installs the supported skills into their official user skill locations.
 Restart Codex or begin a new session after native activation.
 
 The development-tool installer is optional and separate from runtime template
@@ -237,8 +236,10 @@ guessed.
 
 ## Global MCP Contract
 
-All three supported runtimes use the same four user-global MCP identities:
-`serena`, `deepwiki`, `github`, and `context7`. The parity helper first checks
+Codex, Claude Code, and OpenCode use the same four user-global MCP identities:
+`serena`, `gitmcp`, `github`, and `context7`. GitMCP supplies public GitHub
+repository evidence. If it is unavailable or insufficient, report the evidence
+gap. The parity helper first checks
 the installed Codex, Claude Code, and OpenCode versions, then performs an
 additive, backup-backed merge using only `GITHUB_PAT_TOKEN` and
 `CONTEXT7_API_KEY` references; it never writes their values. OpenCode 1.18 uses
@@ -357,3 +358,5 @@ The index is stored under `docs/openai-codex/`.
 ---
 
 # EOF
+
+See the [DeepSeek Harness setup](variants/deepseek/README.md) for the native DeepSeek variant and Zed ACP integration.

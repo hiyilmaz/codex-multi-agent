@@ -46,7 +46,7 @@ SOURCE_SKILLS="$SOURCE_ROOT/core-skills/projections/opencode"
 VENDOR_SKILL="$SOURCE_ROOT/variants/opencode/home/skills/opencode-docs/SKILL.md"
 GLOBAL_CANDIDATE="$SOURCE_ROOT/variants/opencode/home/AGENTS.md"
 MERGE_HELPER="$SOURCE_ROOT/bin/cma-instruction-merge-prompt"
-SKILL_IDS=(ast-grep betterleaks context7 cplt deepwiki github graphify opengrep osv-scanner serena opencode-docs)
+SKILL_IDS=(ast-grep betterleaks context7 cplt github graphify opengrep osv-scanner serena opencode-docs)
 for id in "${SKILL_IDS[@]}"; do
   source="$SOURCE_SKILLS/$id/SKILL.md"
   [[ "$id" == "opencode-docs" ]] && source="$VENDOR_SKILL"

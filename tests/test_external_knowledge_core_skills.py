@@ -23,7 +23,7 @@ SECTIONS = (
 )
 ROUTER_ROWS = (
     "| Remote repository refs, releases, PRs, issues, or advisories | GitHub, lazy and read-only |",
-    "| Public-repository conceptual knowledge | DeepWiki, lazy public-only fallback |",
+    "| Public upstream GitHub architecture or implementation | GitMCP, public repositories only |",
     "| Version-specific library or framework documentation | Context7, required and lazy |",
 )
 
@@ -68,7 +68,7 @@ class ExternalKnowledgeHarness(unittest.TestCase):
         target_eval = root / "tests/fixtures/external_knowledge_core_skills/evals.json"
         target_eval.parent.mkdir(parents=True)
         shutil.copy2(EVALS, target_eval)
-        for platform in PLATFORMS:
+        for platform in (*PLATFORMS, "grok"):
             source = ROOT / f"variants/{platform}/home/registry/modules/CMA_REPO_TOOLS.md"
             target = root / f"variants/{platform}/home/registry/modules/CMA_REPO_TOOLS.md"
             target.parent.mkdir(parents=True)
@@ -228,12 +228,12 @@ class ExternalKnowledgeCoreSkillTests(ExternalKnowledgeHarness):
     def test_routing_is_compact_local_first_and_one_provider(self) -> None:
         module = self.module()
         self.assertEqual(module.validate_routing(ROOT), [])
-        for platform in PLATFORMS:
+        for platform in (*PLATFORMS, "grok"):
             text = (ROOT / f"variants/{platform}/home/registry/modules/CMA_REPO_TOOLS.md").read_text()
             for row in ROUTER_ROWS:
                 self.assertEqual(text.count(row), 1)
             self.assertIn("Use local repository evidence first", text)
-            self.assertIn("Use only one external provider for one evidence need by default", text)
+            self.assertIn("Do not call DeepWiki, including as a fallback.", text)
             self.assertNotIn("DeepWiki or Context7", text)
         root = self.candidate()
         router = root / "variants/opencode/home/registry/modules/CMA_REPO_TOOLS.md"

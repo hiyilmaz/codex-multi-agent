@@ -29,7 +29,7 @@ Use GitHub lazily for remote repository state and artifacts as one primary evide
 ## Do Not Use When
 
 - Ordinary local source, path, architecture, symbol, AST, dependency, SAST, or secret evidence when the checkout is sufficient.
-- Public-repository conceptual explanation rather than an exact remote artifact; use DeepWiki only if local evidence is insufficient.
+- Public-repository conceptual explanation rather than an exact remote artifact; use GitMCP if local evidence is insufficient.
 - Version-specific library or framework documentation; use Context7 only when version accuracy matters.
 
 ## Preconditions
